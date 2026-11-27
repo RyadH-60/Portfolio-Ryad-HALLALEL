@@ -68,6 +68,27 @@ h2{font-size:1.8rem;margin-bottom:6px}
 .vtabs button:hover{color:var(--text);border-color:var(--accent)}
 .vtabs button.active{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 
+/* PROJETS : cartes chapitres + document ouvert */
+.chap-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;margin-bottom:10px}
+.doc-view{line-height:1.75;font-size:1rem}
+.doc-view:hover{transform:none;border-color:var(--border)}
+.doc-view p{color:var(--text);font-size:1rem;margin:0 0 12px}
+.doc-view h1,.doc-view h2,.doc-view h3,.doc-view h4{margin:24px 0 10px;line-height:1.3}
+.doc-view h1{font-size:1.6rem}
+.doc-view h2{font-size:1.35rem;color:var(--accent)}
+.doc-view h3{font-size:1.15rem}
+.doc-view h4{font-size:1.02rem}
+.doc-view > :first-child{margin-top:0}
+.doc-view ul,.doc-view ol{padding-left:24px;margin:0 0 12px}
+.doc-view li{margin-bottom:4px}
+.doc-view table{display:block;overflow-x:auto;min-width:0;width:100%;margin:14px 0;border:1px solid var(--border);border-radius:10px;background:var(--card2)}
+.doc-view td,.doc-view th{border:1px solid var(--border);padding:8px 10px;vertical-align:top}
+.doc-view td p,.doc-view th p{margin:0}
+.doc-view img{max-width:100%;height:auto;border-radius:8px;margin:8px 0}
+.doc-view iframe{width:100%;height:80vh;border:0;border-radius:10px;background:#fff}
+.loader{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.loader::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:spin 1s linear infinite}
+
 /* HERO */
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:30px 0 10px}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.85rem;margin-bottom:16px}
@@ -258,8 +279,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px;border
   <!-- PROJETS -->
   <section class="panel" id="projets">
     <h2>Projets &amp; réalisations</h2>
-    <p class="sub">Mes réalisations scolaires et personnelles.</p>
+    <p class="sub" id="projets-sub">Mes chapitres de cours. Clique sur un chapitre pour l'ouvrir.</p>
     <div class="grid" id="projects"></div>
+<div id="projet-content" style="display:none"></div>
   </section>
 
   <!-- STAGES -->
@@ -363,11 +385,19 @@ const DATA = {
     ]}
   ],
 
-  projets: [
-    { titre: "Nom du projet 1", desc: "Décris en 2-3 phrases le contexte, ce que tu as fait et le résultat.", tags: ["PHP", "MySQL"], lien: "", lienTexte: "Voir le projet" },
-    { titre: "Nom du projet 2", desc: "Décris ton projet ici.", tags: ["JavaScript", "HTML/CSS"], lien: "", lienTexte: "Voir le code" },
-    { titre: "Nom du projet 3", desc: "Décris ton projet ici.", tags: ["Python"], lien: "", lienTexte: "Voir le projet" }
-  ],
+  // Projets = tes chapitres. Clic sur une carte = le fichier s'affiche en entier + bouton de téléchargement.
+// "fichier" : nom EXACT du fichier (.docx ou .pdf) dans le même dossier que index.html
+projets: [
+{ titre: "Chapitre 1 – La charte informatique", desc: "Les règles d'utilisation du système d'information : droits et devoirs des utilisateurs, sécurité et sanctions.", tags: ["Bloc 1", "Cybersécurité"], fichier: "Chapitre 1 – La charte informatique.docx" },
+{ titre: "Chapitre 2 – Les clients", desc: "Les postes clients du système d'information et leur place dans une architecture client / serveur.", tags: ["Bloc 1", "Systèmes"], fichier: "Chapitre 2 – Les clients.docx" },
+{ titre: "Chapitre 3 – Le patrimoine informatique", desc: "Recenser et gérer le matériel et les logiciels d'une organisation (inventaire, suivi, outils de gestion).", tags: ["Bloc 1", "Gestion"], fichier: "Chapitre 3 – Le patrimoine informatique.docx" },
+{ titre: "Chapitre 4 – Les réseaux", desc: "Les bases des réseaux informatiques : types de réseaux, topologies et supports de transmission.", tags: ["Réseaux"], fichier: "Chapitre 4 – Les réseaux.docx" },
+{ titre: "Chapitre 5 – Modèle OSI et TCP-IP", desc: "Les couches des modèles OSI et TCP/IP, le rôle de chaque couche et l'encapsulation des données.", tags: ["Réseaux"], fichier: "Chapitre 5 – Modèle OSI et TCP-IP.docx" },
+{ titre: "Chapitre 6 – Adressage IPv4", desc: "Adresses IPv4, masques, adresses réseau et broadcast, découpage en sous-réseaux.", tags: ["Réseaux", "IPv4"], fichier: "Chapitre 6 – Adressage IPv4.docx" },
+{ titre: "Chapitre 7 – Les matériels réseaux", desc: "Les équipements d'un réseau : carte réseau, concentrateur, commutateur, routeur, point d'accès…", tags: ["Réseaux", "Matériel"], fichier: "Chapitre 7 – Les matériels réseaux.docx" },
+{ titre: "Chapitre 8 – Le concentrateur et le commutateur", desc: "Fonctionnement du hub et du switch, table d'adresses MAC et différences entre les deux.", tags: ["Réseaux", "Matériel"], fichier: "Chapitre 8 – Le concentrateur et le commutateur.docx" },
+{ titre: "Chapitre 9 – Le protocole ARP", desc: "Comment une machine trouve l'adresse MAC à partir d'une adresse IP : requête, réponse et table ARP.", tags: ["Réseaux", "Protocoles"], fichier: "Chapitre 9 – Le protocole ARP.docx" }
+],
 
   stages: [
     { titre: "Stage 1ère année", entreprise: "Nom de l'entreprise", date: "Mois AAAA – Mois AAAA", desc: "Missions réalisées, outils utilisés, ce que tu as appris.", tags: ["Support", "Développement"] }
@@ -523,6 +553,78 @@ function go(id){
   window.scrollTo({top:0,behavior:"smooth"});
   if(id==="accueil") runCounters();
   if(id==="veille") closeVeille();
+if(id==="projets") closeProjet();
+}
+
+/* ===================== PROJETS (chapitres) =====================
+Les .docx sont convertis en page web directement dans le navigateur
+(bibliothèque mammoth.js, chargée seulement au premier clic).
+Les .pdf sont affichés dans un lecteur intégré. */
+const MAMMOTH_URL = "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js";
+let mammothLoading = null, docToken = 0;
+const docCache = {};
+
+function loadMammoth(){
+if(window.mammoth) return Promise.resolve();
+if(!mammothLoading){
+mammothLoading = new Promise((ok, ko)=>{
+const s = document.createElement("script");
+s.src = MAMMOTH_URL;
+s.onload = ok;
+s.onerror = ()=>{ mammothLoading = null; ko(new Error("mammoth")); };
+document.head.appendChild(s);
+});
+}
+return mammothLoading;
+}
+
+async function showProjet(idx){
+const P = DATA.projets[idx];
+if(!P) return;
+$("projects").style.display = "none";
+$("projets-sub").style.display = "none";
+const box = $("projet-content");
+box.style.display = "block";
+window.scrollTo({top:0,behavior:"smooth"});
+
+const url = P.fichier ? encodeURI(P.fichier) : "";
+const isPdf = /\.pdf$/i.test(P.fichier || "");
+box.innerHTML = `
+<button type="button" class="btn ghost" onclick="closeProjet()">← Retour aux projets</button>
+<h3 class="cat">${esc(P.titre)}</h3>
+<p class="sub" style="margin-bottom:8px">${esc(P.desc)}</p>
+<div style="margin-bottom:18px">${(P.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+${url ? `<p style="margin-bottom:18px"><a class="btn primary" href="${url}" target="_blank" rel="noopener" download>📄 Télécharger le fichier ${isPdf?"PDF":"Word"}</a></p>` : ""}
+<div class="card doc-view" id="doc-view"><p class="loader">Chargement du document…</p></div>`;
+
+const view = $("doc-view");
+if(!url){ view.innerHTML = empty("Fichier à ajouter."); return; }
+if(isPdf){ view.innerHTML = `<iframe src="${url}" title="${esc(P.titre)}"></iframe>`; return; }
+
+const token = ++docToken;
+try{
+if(!docCache[url]){
+await loadMammoth();
+const r = await fetch(url);
+if(!r.ok) throw new Error("HTTP " + r.status);
+const res = await mammoth.convertToHtml({ arrayBuffer: await r.arrayBuffer() });
+docCache[url] = res.value;
+}
+if(token !== docToken) return; // l'utilisateur a changé de chapitre entre-temps
+view.innerHTML = docCache[url] || empty("Ce document est vide.");
+view.querySelectorAll("a[href]").forEach(a=>{ a.target = "_blank"; a.rel = "noopener"; });
+}catch(e){
+if(token !== docToken) return;
+view.innerHTML = empty("Impossible d'afficher l'aperçu ici (il marche une fois le site en ligne, par exemple sur GitHub Pages). Tu peux quand même télécharger le fichier avec le bouton ci-dessus.");
+}
+}
+
+function closeProjet(){
+docToken++;
+$("projet-content").style.display = "none";
+$("projet-content").innerHTML = "";
+$("projects").style.display = "";
+$("projets-sub").style.display = "";
 }
 
 // Affiche une veille (onglet interne de la page Veille)
@@ -629,10 +731,13 @@ function render(){
     <div class="bar"><span style="width:${+s.niveau}%"></span></div></div>`).join("")}`).join("");
 
   // Projets
-  $("projects").innerHTML = D.projets.length ? D.projets.map(p=>`
-    <div class="card"><h3>${esc(p.titre)}</h3><p>${esc(p.desc)}</p>
-    <div>${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-    ${p.lien?`<p style="margin-top:12px"><a href="${esc(p.lien)}" target="_blank" rel="noopener">${esc(p.lienTexte||"Voir")} →</a></p>`:""}</div>`).join("") : empty("Aucun projet pour l'instant.");
+// Projets : une carte cliquable par chapitre (le fichier s'ouvre au clic)
+$("projects").innerHTML = D.projets.length ? D.projets.map((p,k)=>`
+<div class="card" style="cursor:pointer" role="button" tabindex="0" onclick="showProjet(${k})" onkeydown="if(event.key==='Enter')showProjet(${k})">
+<span class="chap-num">${k+1}</span>
+<h3>${esc(p.titre)}</h3><p>${esc(p.desc)}</p>
+<div>${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+<p style="margin-top:12px"><a href="#projets" onclick="event.preventDefault()">Voir le chapitre →</a></p></div>`).join("") : empty("Aucun projet pour l'instant.");
 
   // Stages
   $("internships").innerHTML = D.stages.length ? D.stages.map(s=>`
