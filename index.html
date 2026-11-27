@@ -868,6 +868,7 @@ projets: [
 
   contact: {
     email: "ryad.hallalel@gmail.com",
+    web3forms: "6475ae42-eb5d-488d-8cd9-c14f05fe5bd3", // clé du formulaire de contact (Web3Forms), elle peut être publique
     telephone: "0783634753",
     linkedin: "https://www.linkedin.com/in/ryad-hallalel-b66a74362",
     github: "",
@@ -1400,9 +1401,8 @@ function renderFooter() {
 }
 
 /* ===================== FORMULAIRE DE CONTACT =====================
-Envoi réel via FormSubmit (service gratuit, sans serveur).
-⚠️ Au tout premier envoi, FormSubmit envoie un mail d'activation
-à ton adresse : clique sur le lien dedans, c'est fait une fois pour toutes.
+Envoi réel via Web3Forms (service gratuit, sans serveur).
+La clé est dans DATA.contact.web3forms. Les messages arrivent sur ton e-mail.
 Si l'envoi échoue, on ouvre ton application mail en secours (mailto). */
 $("f-msg").addEventListener("input", () => { const n = $("f-msg").value.length; $("f-count").textContent = `${n} caractère${n > 1 ? "s" : ""}`; });
 $("form").addEventListener("submit", async e => {
@@ -1413,13 +1413,13 @@ $("form").addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Envoi en cours…";
   st.className = "form-status"; st.textContent = "";
   try {
-    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(D.contact.email), {
+    const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ name: name, email: mail, message: msg, _subject: "Message depuis ton portfolio (" + name + ")", _replyto: mail, _template: "table", _captcha: "false" })
+      body: JSON.stringify({ access_key: D.contact.web3forms, subject: "Message depuis ton portfolio (" + name + ")", from_name: "Portfolio : " + name, name: name, email: mail, replyto: mail, message: msg })
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || "Erreur d'envoi");
+    if (!r.ok || j.success !== true) throw new Error(j.message || "Erreur d'envoi");
     st.className = "form-status ok";
     st.textContent = "✅ Message envoyé, merci ! Je te réponds vite.";
     $("form").reset();
