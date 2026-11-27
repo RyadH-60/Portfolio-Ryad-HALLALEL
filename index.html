@@ -848,15 +848,15 @@ projets: [
 
   // Tableau de synthèse : coche (true) les compétences travaillées par chaque réalisation
   synthese: {
-    colonnes: ["Projet 1", "Projet 2", "Projet 3", "Stage 1"],
+    // Stage 1 : tout à false pour l'instant (pas encore de stage)
+    colonnes: ["Ch. 1", "Ch. 2", "Ch. 3", "Ch. 4", "Ch. 5", "Ch. 6", "Ch. 7", "Ch. 8", "Ch. 9", "Stage 1"],
     lignes: [
-      { comp: "Gérer le patrimoine informatique",      valide: [false, false, false, true] },
-      { comp: "Répondre aux incidents et demandes",     valide: [false, false, false, true] },
-      { comp: "Travailler en mode projet",              valide: [true, true, false, false] },
-      { comp: "Concevoir une solution applicative",     valide: [true, true, true, false] },
-      { comp: "Assurer la maintenance applicative",     valide: [false, true, true, false] },
-      { comp: "Gérer les données",                      valide: [true, false, true, false] },
-      { comp: "Garantir la sécurité des développements",valide: [true, false, false, false] }
+      { comp: "Gérer le patrimoine informatique", valide: [true, true, true, false, false, false, false, false, false, false] },
+      { comp: "Répondre aux incidents et aux demandes d'assistance et d'évolution", valide: [false, false, true, true, true, true, true, true, true, false] },
+      { comp: "Développer la présence en ligne de l'organisation", valide: [false, false, false, false, false, false, false, false, false, false] },
+      { comp: "Travailler en mode projet", valide: [false, false, false, false, false, false, false, false, false, false] },
+      { comp: "Mettre à disposition des utilisateurs un service informatique", valide: [false, false, false, false, false, false, false, false, false, false] },
+      { comp: "Organiser son développement professionnel", valide: [false, true, false, false, false, false, false, false, false, false] }
     ]
   },
 
