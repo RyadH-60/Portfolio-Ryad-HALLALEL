@@ -753,7 +753,7 @@ projets: [
     desc: "Attaques, chiffres et tendances de 2026 : comprendre la menace et savoir s'en protéger.",
     tags: ["Cybersécurité", "Février – Novembre 2026"],
     theme: "Les ransomwares (rançongiciels)",
-    pdf: "veille informatique HALLALEL Ryad _ Les ransomwares.pdf", // ex : "Veille Ransomwares.pdf" (mets le PDF dans le même dossier pour afficher un bouton de téléchargement)
+    site: "veille-ransomwares/", // lien vers le site de la veille
 
     essentiel: [
       { v: "2 627", t: "attaques revendiquées au 3e trimestre 2026 (record)" },
@@ -1299,7 +1299,7 @@ function openVeille(id) {
 <h2>${esc(V.titre)}</h2>
 <p>${esc(V.desc || "")}</p>
 ${tags(V.tags)}
-<div class="btns">${V.pdf ? `<a class="btn primary" href="${encodeURI(V.pdf)}" target="_blank" rel="noopener" download>📄 Télécharger la veille en PDF</a>` : ""}</div>
+<div class="btns">${V.site ? `<a class="btn primary" href="${encodeURI(V.site)}" target="_blank" rel="noopener">🌐 Voir le site de ma veille</a>` : ""}</div>
 </div>
 ${(V.essentiel || []).length ? `<div class="kpis">${V.essentiel.map(e => `<div class="kpi"><b>${esc(e.v)}</b><span>${esc(e.t)}</span></div>`).join("")}</div>` : ""}
 <nav class="vnav" id="vnav" aria-label="Sections de la veille">${S.map(([id, t], i) => `<a href="#v-${id}" data-sec="v-${id}">${i + 1}. ${esc(t)}</a>`).join("")}</nav>

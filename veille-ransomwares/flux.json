@@ -1,0 +1,77 @@
+{
+ "maj": "2026-12-14",
+ "items": [
+  {
+   "s": "Zataz",
+   "t": "Algérie : un pirate revendique des vols de données",
+   "l": "https://www.zataz.com/algerie-un-pirate-revendique-des-vols-de-donnees/",
+   "d": "2026-12-14T08:47:54Z"
+  },
+  {
+   "s": "Zataz",
+   "t": "Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions",
+   "l": "https://www.zataz.com/nouvelle-cyber-attaque-au-finistere-des-finances-lia-accelere-les-intrusions/",
+   "d": "2026-12-13T07:32:24Z"
+  },
+  {
+   "s": "Zataz",
+   "t": "Agence de communication piratée, journalistes ciblés",
+   "l": "https://www.zataz.com/agence-de-communication-piratee-journalistes-cibles/",
+   "d": "2026-12-12T09:50:51Z"
+  },
+  {
+   "s": "IT-Connect",
+   "t": "h2oodwink : une faille critique dans HTTP/2 permet de prendre le contrôle des serveurs Apache",
+   "l": "https://www.it-connect.fr/h2oodwink-faille-apache-cve-2026-137827/",
+   "d": "2026-12-11T14:27:05Z"
+  },
+  {
+   "s": "IT-Connect",
+   "t": "Cryptographie : comprendre RSA, les courbes elliptiques et le post-quantique",
+   "l": "https://www.it-connect.fr/cryptographie-rsa-courbes-elliptiques-post-quantique/",
+   "d": "2026-12-11T16:45:00Z"
+  },
+  {
+   "s": "Le Monde Informatique",
+   "t": "Cybersécurité : seules 26 % des organisations s’estiment capables de corriger une faille critique en moins de 24 heures",
+   "l": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-seules-26-des-organisations-s-estiment-capables-de-corriger-une-faille-critique-en-moins-de-24-heures",
+   "d": "2026-12-14T07:30:00Z"
+  },
+  {
+   "s": "Le Monde Informatique",
+   "t": "Pannes Azure et Microsoft 365, ministères piratés : un week-end sous tension pour l'IT",
+   "l": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ministeres-pirates-pannes-microsoft-365-les-revelations-d-un-week-end-sous-tension",
+   "d": "2026-12-14T07:15:00Z"
+  },
+  {
+   "s": "Le Monde Informatique",
+   "t": "NIS 2 et DORA : un accord parlementaire débloque la transposition française",
+   "l": "https://www.lemondeinformatique.fr/cybersecurite-conformite/nis-2-et-dora-un-accord-parlementaire-debloque-la-transposition-francaise",
+   "d": "2026-12-11T14:58:19Z"
+  },
+  {
+   "s": "Cybermalveillance.gouv.fr",
+   "t": "Black Friday et fêtes de fin d’année 2026 : 7 conseils pour éviter les cyber-arnaques",
+   "l": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/7-conseils-pour-eviter-les-cyberescroqueries",
+   "d": "2026-11-09T15:00:00+01:00"
+  },
+  {
+   "s": "Cybermalveillance.gouv.fr",
+   "t": "Cybermalveillance.gouv.fr dévoile sa 4e étude sur la maturité cyber des collectivités",
+   "l": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/cp-etude-2026-cybersecurite-collectivites",
+   "d": "2026-11-24T09:46:12+01:00"
+  },
+  {
+   "s": "BleepingComputer",
+   "t": "EVE Online data breach exposes players' real-world identities",
+   "l": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+   "d": "2026-12-12T12:50:56-05:00"
+  },
+  {
+   "s": "BleepingComputer",
+   "t": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+   "l": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+   "d": "2026-12-12T09:10:19-05:00"
+  }
+ ]
+}
