@@ -518,14 +518,21 @@ html.pres,html.pres body{overflow:hidden;height:100%}
 html.pres nav,html.pres footer{display:none}
 html.pres #pBar{display:flex}
 html.pres .slide{display:none}
-html.pres .slide.cur{display:flex;flex-direction:column;justify-content:center;position:fixed;inset:0;z-index:20;padding:32px 0 96px;overflow:hidden;animation:fade .3s ease}
+html.pres .slide.cur{display:flex;flex-direction:column;justify-content:center;position:fixed;inset:0;z-index:20;padding:32px 0 96px;overflow:hidden;animation:fade .35s ease}
+html.pres .slide.cur>.w{animation:inNext .5s cubic-bezier(.22,.61,.36,1) both}
+html.pres[data-dir=prev] .slide.cur>.w{animation-name:inPrev}
+#pProg{display:none;position:fixed;top:0;left:0;height:3px;width:0;background:var(--btn);z-index:31;transition:width .45s cubic-bezier(.22,.61,.36,1)}
+html.pres #pProg{display:block}
 html.pres .slide.cur:not(.alt){background:var(--bg)}
 html.pres .slide>.w{width:100%}
 html.pres .lede{margin-bottom:28px}
 html.pres .sbar{display:none}
 html.pres .sort td{padding-top:7px;padding-bottom:7px;font-size:15px}html.pres .fiab td:nth-child(4),html.pres .fluxt td:nth-child(4){font-size:14px;line-height:1.35}html.pres .legend{display:none}html.pres .sort .card,html.pres #sources .card,html.pres #fiabilite .card{padding:16px 24px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes inNext{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
 </style>
+<div id="pProg" aria-hidden="true"></div>
 <div id="pBar" role="toolbar" aria-label="Commandes de la présentation"><button id="pPrev" type="button" aria-label="Diapo précédente">‹</button><span id="pNum" aria-live="polite"></span><button id="pNext" type="button" aria-label="Diapo suivante">›</button><button id="pExit" type="button" aria-label="Quitter la présentation">✕</button></div>
 
 <script>
@@ -591,7 +598,8 @@ let cur=0;
 const num=document.getElementById('pNum');
 const on=()=>root.classList.contains('pres');
 const fit=()=>{slides.forEach(s=>{s.querySelector('.w').style.zoom=''});if(!on())return;const w=slides[cur].querySelector('.w'),room=innerHeight-128,h=w.scrollHeight;if(h>room)w.style.zoom=Math.max(.5,room/h).toFixed(3)};
-const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('cur',j===cur));num.textContent=(cur+1)+' / '+slides.length;fit()};
+const prog=document.getElementById('pProg');
+const go=i=>{const n=Math.max(0,Math.min(slides.length-1,i));if(n===cur&&on()&&slides[cur].classList.contains('cur'))return;root.dataset.dir=n<cur?'prev':'next';cur=n;prog.style.width=((cur+1)/slides.length*100)+'%';slides.forEach((s,j)=>s.classList.toggle('cur',j===cur));num.textContent=(cur+1)+' / '+slides.length;fit()};
 const start=()=>{
   cur=Math.max(0,slides.findIndex(s=>s.getBoundingClientRect().bottom>80));
   root.classList.add('pres');go(cur);
