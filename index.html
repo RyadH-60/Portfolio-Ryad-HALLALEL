@@ -750,29 +750,34 @@ projets: [
   {
     id: "ransomwares",
     titre: "Les Ransomwares",
-    desc: "Attaques, chiffres et tendances de 2026 : comprendre la menace et savoir s'en protéger.",
-    tags: ["Cybersécurité", "Février – Novembre 2026"],
+    desc: "Attaques, chiffres et tendances de 2026 : comprendre la menace, zoom sur le groupe Qilin et sur l'attaque du CHU de la Guadeloupe, et savoir s'en protéger.",
+    tags: ["Cybersécurité", "Février – Décembre 2026"],
     theme: "Les ransomwares (rançongiciels)",
     site: "veille-ransomwares/", // lien vers le site de la veille
 
     essentiel: [
       { v: "2 627", t: "attaques revendiquées au 3e trimestre 2026 (record)" },
+      { v: "1 122", t: "attaques revendiquées en novembre 2026, nouveau record mensuel" },
       { v: "28 %", t: "des victimes ont payé en 2025" },
-      { v: "3", t: "groupes dominants : Qilin, The Gentlemen, Akira" },
       { v: "VPN", t: "et pare-feu : une porte d'entrée très utilisée" }
     ],
 
     presentation: [
       ["Thème", "Les ransomwares (rançongiciels)"],
+      ["Pourquoi ce thème", "Les ransomwares sont très souvent dans l'actualité, même en France (hôpitaux, mairies, écoles). En SISR, on gère les réseaux, les serveurs et les sauvegardes : c'est justement ce que visent les pirates."],
       ["Objectif", "Suivre les attaques récentes, les chiffres et les évolutions pour comprendre la menace et savoir s'en protéger."],
-      ["Période étudiée", "De février à novembre 2026"],
-      ["Types de sources", "Rapport de l'ANSSI (via un résumé), études d'entreprises spécialisées (Check Point Research, Chainalysis, Comparitech), presse spécialisée et généraliste (LeMagIT, Euronews, Cyberpress, Cyberattaque.org)"],
-      ["Date de réalisation", "13 novembre 2026"]
+      ["Période étudiée", "De février à décembre 2026"],
+      ["Méthode", "Mots-clés (ransomware, rançongiciel, noms des groupes), abonnement à des flux RSS, lecture des rapports chiffrés, vérification avec au moins deux sources (revendiqué ou confirmé), puis tri des sources par date et par fiabilité."],
+      ["Flux RSS suivis", "CERT-FR (ANSSI), Cybermalveillance.gouv.fr et BleepingComputer (fiabilité élevée) ; Le Monde Informatique et IT-Connect (bonne) ; Zataz (moyenne, à recouper)."],
+      ["Types de sources", "Rapport de l'ANSSI (via un résumé), études d'entreprises spécialisées (Comparitech, Check Point Research, Chainalysis, Acronis), presse spécialisée (LeMagIT, Solutions Numériques, Cyberpress, Cyberattaque.org), presse santé (Le Quotidien du Médecin, Caducee.net) et presse généraliste (Euronews, Mediaterranee, Le Big Data)."],
+      ["Date de réalisation", "14 décembre 2026"]
     ],
 
-    definition: "Un ransomware (rançongiciel) est un logiciel malveillant qui chiffre les données d'une organisation pour les rendre inutilisables, ou qui les vole. Les pirates demandent ensuite une rançon, soit pour rendre l'accès aux données, soit pour ne pas les publier : c'est la double extorsion. Beaucoup de groupes fonctionnent en « ransomware-as-a-service » : ils louent leur outil à des affiliés qui font les attaques. Certains ne chiffrent même plus et se contentent de voler les données (ANSSI).",
+    definition: "Un ransomware (rançongiciel) est un logiciel malveillant qui chiffre les données d'une organisation pour les rendre inutilisables, ou qui les vole. Les pirates demandent ensuite une rançon, soit pour rendre l'accès aux données, soit pour ne pas les publier : c'est la double extorsion. Beaucoup de groupes fonctionnent en « ransomware-as-a-service » : comme une franchise, ils louent leur outil à des affiliés qui font les attaques en échange d'une partie de la rançon. Une attaque se passe souvent en quatre étapes : entrer dans le réseau, l'explorer, voler les données, puis tout chiffrer. Certains groupes ne chiffrent même plus et se contentent de voler les données (ANSSI).",
 
     chiffres: [
+      ["Attaques revendiquées, novembre 2026", "1 122, record de l'année (1 040 en octobre)", "Comparitech"],
+      ["Attaques confirmées par les victimes, novembre 2026", "74 sur 1 122", "Comparitech"],
       ["Attaques revendiquées, T3 2026", "2 627 (+29 % vs T2, +61 % vs T3 2025)", "Comparitech"],
       ["Attaques confirmées par les victimes, T3 2026", "247 sur 2 627", "Comparitech"],
       ["Part des États-Unis, T3 2026", "41 % (1 066 attaques)", "Comparitech"],
@@ -788,8 +793,9 @@ projets: [
     ],
 
     groupes: [
-      ["Qilin", "Groupe le plus actif : 357 revendications au T3 2026 (27 confirmées) et 338 victimes au T1 2026. Souche la plus fréquente en France en 2025 (21 %).", "Comparitech, Check Point Research, ANSSI"],
-      ["The Gentlemen", "Apparu en 2025, en ransomware-as-a-service. 342 revendications au T3 2026 (26 confirmées). Dispose d'environ 14 700 pare-feu FortiGate déjà compromis.", "Comparitech, Cyberattaque.org, Check Point Research"],
+      ["Qilin", "Aussi appelé « Agenda », apparu en 2022. Groupe russophone en ransomware-as-a-service, écrit en Rust, qui attaque Windows, Linux et les serveurs VMware ESXi. Laisse jusqu'à 85 % de la rançon à ses affiliés. N°1 au T3 2026 (357 revendications) et souche la plus fréquente en France en 2025 (21 %). Retombé à la 4e place en novembre 2026 (78). Attaque marquante : Synnovis en 2024 (hôpitaux de Londres, environ 900 000 personnes exposées, 50 M$ demandés).", "Acronis TRU, Comparitech, ANSSI"],
+      ["N0n", "Nouveau groupe, n°1 en novembre 2026 avec 124 victimes revendiquées. Le classement change très vite.", "Comparitech"],
+      ["The Gentlemen", "Apparu en 2025, en ransomware-as-a-service. 342 revendications au T3 2026 (26 confirmées) et 116 en novembre 2026. Dispose d'environ 14 700 pare-feu FortiGate déjà compromis.", "Comparitech, Cyberattaque.org, Check Point Research"],
       ["Akira", "9 % des souches en France en 2025, mais en baisse au T3 2026 (-23 %).", "ANSSI, Comparitech"],
       ["LockBit", "5 % des souches en France en 2025, mais en forte baisse au T3 2026 (-51 %).", "ANSSI, Comparitech"],
       ["Clop", "Passe de 1 attaque au T2 à 48 au T3 2026. Connu pour une campagne massive via une faille d'Oracle E-Business Suite.", "Comparitech, Chainalysis"],
@@ -797,9 +803,13 @@ projets: [
     ],
 
     faits: [
+      { date: "07/12/2026", titre: "Clinique Bizet (Paris)", desc: "Près de 150 opérations annulées après une cyberattaque. Une rançon aurait été demandée selon la presse.", src: "Le Big Data" },
+      { date: "02/12/2026", titre: "Record en novembre", desc: "1 122 attaques revendiquées en un mois (1 040 en octobre), dont seulement 74 confirmées. Le nouveau groupe N0n passe n°1 (124), devant The Gentlemen (116), INC (82) et Qilin (78).", src: "Comparitech" },
+      { date: "21/11/2026", titre: "CHU de la Guadeloupe à l'arrêt", desc: "Le samedi 21 novembre vers 21 h, logiciels, téléphones et bases de données s'arrêtent sur les 3 sites : les données sont chiffrées. Plan blanc le lendemain, retour au papier et aux coursiers, soins non urgents reportés. Le 23 novembre, le parquet de Paris confie l'enquête à l'Office anti-cybercriminalité ; piste d'un prestataire informatique piraté, non confirmée. Le 2 décembre, la chimiothérapie et la radiothérapie sont encore interrompues. Aucune revendication.", src: "Solutions Numériques, Le Quotidien du Médecin, Mediaterranee, Caducee.net" },
       { date: "13/11/2026", titre: "Opération Endgame (Europol)", desc: "Annoncée le 12 novembre : 3 réseaux de malwares démantelés (Gootloader, CastleRAT, StealC). 235 serveurs saisis et 6,4 millions de jeux de données de victimes récupérés. Ces outils servaient notamment à préparer des ransomwares.", src: "Cyberpress" },
       { date: "12/11/2026", titre: "Groupe Alternance", desc: "The Gentlemen revendique une attaque contre ce réseau d'écoles (70 campus). Non confirmée : aucune donnée publiée, pas de communication de l'entreprise.", src: "Cyberattaque.org" },
       { date: "04/11/2026", titre: "Établissement français du sang", desc: "Chambres froides piratées via un prestataire (nuit du 1er au 2 novembre), aucun produit sanguin perdu. Aucun ransomware cité. Même cas pour Danfoss, Intermarché et Super U en octobre.", src: "Euronews, LeMagIT" },
+      { date: "28/10/2026", titre: "Analyse technique de Qilin", desc: "Comment Qilin attaque : mail piégé ou accès VPN/RDP volés, désactivation de l'antivirus, suppression des copies de secours de Windows, chiffrement jusqu'aux serveurs ESXi, puis publication des données avec un compte à rebours.", src: "Acronis TRU" },
       { date: "16/10/2026", titre: "Cyberhebdo de LeMagIT", desc: "Un groupe hôtelier (ransomware) et la ville d'Eichstätt (attaque présumée) sont paralysés en Allemagne. Direwolf revendique 2,5 To de données chez l'assureur Interseguro (Pérou).", src: "LeMagIT" },
       { date: "06/10/2026", titre: "Record au 3e trimestre", desc: "2 627 attaques revendiquées (+29 % vs T2, +61 % vs T3 2025), dont 247 confirmées. Qilin et The Gentlemen en tête.", src: "Comparitech" },
       { date: "11/05/2026", titre: "Bilan du 1er trimestre", desc: "2 122 victimes sur les sites de fuite et 71 groupes actifs. Les 10 premiers groupes font 71 % des victimes.", src: "Check Point Research" },
@@ -808,39 +818,49 @@ projets: [
     ],
 
     tendances: [
-      ["Plus d'attaques annoncées, moins de paiements", "Les attaques revendiquées montent (record au T3 2026) alors que seulement 28 % des victimes ont payé en 2025."],
-      ["Un marché qui se concentre", "Il y a moins de groupes actifs (71 contre 85) et les 10 premiers font plus de 70 % des victimes."],
+      ["Plus d'attaques annoncées, moins de paiements", "Les attaques revendiquées battent des records (T3 2026, puis novembre 2026) alors que seulement 28 % des victimes ont payé en 2025."],
+      ["Un marché qui se concentre", "Il y a moins de groupes actifs (71 contre 85) et les 10 premiers font plus de 70 % des victimes. Mais le classement change vite : N0n est passé n°1 en novembre 2026."],
       ["Le vol de données au centre", "En France, les vols de données augmentent (196 contre 130) alors que les ransomwares reculent un peu. Certains groupes ne chiffrent plus."],
-      ["Des portes d'entrée connues", "Failles sur les VPN et pare-feu (Fortinet, Ivanti, Citrix…), outils d'accès à distance détournés, ingénierie sociale et sous-traitants (ANSSI)."],
+      ["Des portes d'entrée connues", "Failles sur les VPN et pare-feu (Fortinet, Ivanti, Citrix…), outils d'accès à distance détournés, ingénierie sociale et sous-traitants (ANSSI). Au CHU de la Guadeloupe, la piste étudiée est un prestataire informatique."],
       ["Les autorités répondent", "Opération Endgame en novembre 2026, et en 2025 des sanctions contre des hébergeurs utilisés par les pirates (Chainalysis)."]
     ],
 
     protection: [
       ["Failles sur les VPN, pare-feu et serveurs exposés", "Appliquer vite les correctifs de sécurité et limiter ce qui est exposé sur Internet."],
       ["Mots de passe volés, fatigue MFA, faux appels de support", "Activer une double authentification robuste et former les utilisateurs aux arnaques."],
+      ["Désactivation de l'antivirus par les pirates (comme Qilin)", "Être alerté dès qu'un outil de sécurité est désactivé."],
       ["Outils d'accès à distance détournés (AnyDesk, TeamViewer…)", "Contrôler et surveiller les outils d'administration à distance autorisés."],
       ["Attaques via des prestataires et sous-traitants", "Limiter et contrôler les accès donnés aux prestataires."],
-      ["Données chiffrées ou volées", "Faire des sauvegardes hors ligne, les tester, et segmenter le réseau."]
+      ["Données chiffrées ou volées, y compris sur les serveurs ESXi", "Faire des sauvegardes hors ligne, les tester, et segmenter le réseau."]
     ],
-    protectionNote: "Bonnes pratiques générales, reliées aux modes d'attaque cités par l'ANSSI. Elles ne sont pas tirées d'un article précis.",
+    protectionNote: "Bonnes pratiques générales, reliées aux modes d'attaque cités par l'ANSSI et par l'analyse de Qilin (Acronis).",
 
     critique: [
-      "Revendiqué ne veut pas dire confirmé. Sur 2 627 attaques au T3 2026, seules 247 sont confirmées par les victimes. Les autres reposent sur les annonces des pirates.",
+      "Revendiqué ne veut pas dire confirmé. Sur 2 627 attaques au T3 2026, seules 247 sont confirmées par les victimes ; en novembre 2026, seulement 74 sur 1 122.",
       "Groupe Alternance. Simple revendication, non confirmée au 12 novembre 2026.",
+      "CHU de la Guadeloupe. Les données ont été chiffrées, mais le ransomware n'est pas confirmé, aucun groupe n'a revendiqué et la piste du prestataire reste à vérifier.",
       "Toutes les cyberattaques ne sont pas des ransomwares. Pour l'Établissement français du sang et pour Danfoss (Intermarché, Super U), aucun ransomware n'est confirmé.",
       "Chiffres de l'ANSSI. Ils viennent d'un résumé (CyberVeille), pas du rapport original.",
+      "Fiabilité des sources. Les études d'entreprises comptent surtout des revendications et certaines vendent des solutions de sécurité ; les petits sites (Zataz, Le Big Data, Cyberpress) sont à recouper.",
       "Montants des rançons. Ils sont partiels : la plupart des victimes ne les communiquent pas (Comparitech)."
     ],
 
     sources: [
-      { n: 1, titre: "Cyberpress", date: "13/11/2026", lien: "https://cyberpress.org/europol-dismantles-three-major-malware-networks/" },
-      { n: 2, titre: "Cyberattaque.org", date: "12/11/2026", lien: "https://www.cyberattaque.org/groupe-alternance-un-ransomware-menace-le-reseau-de-70-campus-apres-une-cyberattaque/" },
-      { n: 3, titre: "Euronews", date: "04/11/2026", lien: "https://fr.euronews.com/2026/11/04/cyberattaque-des-chambres-froides-deletablissement-francais-du-sang-piratees" },
-      { n: 4, titre: "LeMagIT", date: "16/10/2026", lien: "https://www.lemagit.fr/actualites/366652455/Cyberhebdo-du-16-octobre-2026-une-semaine-violente-en-France-et-au-dela" },
-      { n: 5, titre: "Comparitech", date: "06/10/2026", lien: "https://www.comparitech.com/news/ransomware-roundup-q3-2026-stats-on-attacks-ransoms-and-active-gangs/" },
-      { n: 6, titre: "Check Point Research", date: "11/05/2026", lien: "https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/" },
-      { n: 7, titre: "CyberVeille (résumé du rapport ANSSI)", date: "15/03/2026", lien: "https://cyberveille.ch/posts/2026-03-15-anssi-publie-le-panorama-2025-de-la-cybermenace-extorsion-espionnage-et-exploitation-massive-de-vulnerabilites/" },
-      { n: 8, titre: "Chainalysis", date: "26/02/2026", lien: "https://www.chainalysis.com/blog/crypto-ransomware-2026/" }
+      { n: 1, titre: "Le Big Data", date: "07/12/2026", lien: "https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees" },
+      { n: 2, titre: "Caducee.net", date: "03/12/2026", lien: "https://www.caducee.net/actualite-medicale/17008/cyberattaques-a-l-hopital-soins-suspendus-en-guadeloupe-messagerie-coupee-a-cadillac-donnees-volees-a-bordeaux.html" },
+      { n: 3, titre: "Comparitech (novembre 2026)", date: "02/12/2026", lien: "https://comparitech.com/news/ransomware-roundup-november-2026" },
+      { n: 4, titre: "Mediaterranee", date: "24/11/2026", lien: "https://www.mediaterranee.com/2422026-chu-de-guadeloupe-pirate-des-soins-reportes-jusquau-27-novembre.html" },
+      { n: 5, titre: "Solutions Numériques", date: "23/11/2026", lien: "https://www.solutions-numeriques.com/?p=251745" },
+      { n: 6, titre: "Le Quotidien du Médecin", date: "23/11/2026", lien: "https://www.lequotidiendumedecin.fr/hopital/le-chu-de-guadeloupe-victime-dune-cyberattaque-de-grande-ampleur" },
+      { n: 7, titre: "Cyberpress", date: "13/11/2026", lien: "https://cyberpress.org/europol-dismantles-three-major-malware-networks/" },
+      { n: 8, titre: "Cyberattaque.org", date: "12/11/2026", lien: "https://www.cyberattaque.org/groupe-alternance-un-ransomware-menace-le-reseau-de-70-campus-apres-une-cyberattaque/" },
+      { n: 9, titre: "Euronews", date: "04/11/2026", lien: "https://fr.euronews.com/2026/11/04/cyberattaque-des-chambres-froides-deletablissement-francais-du-sang-piratees" },
+      { n: 10, titre: "Acronis TRU (analyse de Qilin)", date: "28/10/2026", lien: "https://www.acronis.com/en/tru/posts/inside-qilin-ransomware-esxi-attacks-affiliate-networks-and-double-extortion/" },
+      { n: 11, titre: "LeMagIT", date: "16/10/2026", lien: "https://www.lemagit.fr/actualites/366652455/Cyberhebdo-du-16-octobre-2026-une-semaine-violente-en-France-et-au-dela" },
+      { n: 12, titre: "Comparitech (T3 2026)", date: "06/10/2026", lien: "https://www.comparitech.com/news/ransomware-roundup-q3-2026-stats-on-attacks-ransoms-and-active-gangs/" },
+      { n: 13, titre: "Check Point Research", date: "11/05/2026", lien: "https://research.checkpoint.com/2026/the-state-of-ransomware-q1-2026/" },
+      { n: 14, titre: "CyberVeille (résumé du rapport ANSSI)", date: "15/03/2026", lien: "https://cyberveille.ch/posts/2026-03-15-anssi-publie-le-panorama-2025-de-la-cybermenace-extorsion-espionnage-et-exploitation-massive-de-vulnerabilites/" },
+      { n: 15, titre: "Chainalysis", date: "26/02/2026", lien: "https://www.chainalysis.com/blog/crypto-ransomware-2026/" }
     ]
   }
   // , { id: "autre", titre: "Titre de ta prochaine veille", ... }  ← ajoute les prochaines veilles ici
