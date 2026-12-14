@@ -4,210 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les ransomwares – Veille informatique</title>
-<meta name="claude:search" content="Site d'une page sur les ransomwares (rançongiciels), réalisé pour une veille informatique de BTS SIO. On y lit la définition, les chiffres clés de 2026, les groupes de pirates, l'actualité, les tendances, les bonnes pratiques et une section de veille avec flux RSS. Design vert profond avec une illustration de fichiers verrouillés.">
+<meta name="description" content="Veille informatique de Ryad Hallalel (BTS SIO SISR) sur les ransomwares : définition, chiffres 2026, groupes de pirates, actualité, tendances et bonnes pratiques.">
+<meta name="claude:search" content="Site d'une page sur les ransomwares (rançongiciels), réalisé pour une veille informatique de BTS SIO. On y lit la définition, les chiffres clés de 2026, les groupes de pirates, l'actualité, les tendances, les bonnes pratiques et une section de veille avec flux RSS. Design vert profond et corail, avec un mode présentation comme un diaporama.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--red:#ff6f59;--bg:light-dark(#fff,#0b1714);--ink:light-dark(#10201c,#e8f1ec);--mut:light-dark(#4d615b,#9fb5ad);--line:light-dark(#dbe5e1,#22352f);--card:light-dark(#f3f8f5,#12221e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Palette : vert profond (dominant), menthe (support), corail (alerte). Titres : Archivo étroit ; texte : IBM Plex Sans ; dates et URL : IBM Plex Mono */
+:root{color-scheme:light;--green:#0b4a3f;--deep:#073229;--mint:#dff3e6;--coral:#ff6f59;--alert:#c2402c;--bg:#fbfcfa;--ink:#11241f;--mut:#4a5f58;--line:#d5e2dc;--soft:#eef5f1;
+--fh:"Archivo","Arial Narrow",Arial,sans-serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e231e;--ink:#e3efe9;--mut:#a8c0b7;--line:#25463d;--soft:#143029;--alert:#ff8a78}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e231e;--ink:#e3efe9;--mut:#a8c0b7;--line:#25463d;--soft:#143029;--alert:#ff8a78}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
-h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
-a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-.k{color:var(--mut);font-size:14px;margin:-4px 0 28px}
-.src{color:var(--mut);font-size:13px;margin-top:24px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.card{background:var(--card);border-radius:14px;padding:22px}
-.card p{margin:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--fh);font-stretch:85%;font-weight:800;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,46px);max-width:20ch}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lede{color:var(--mut);max-width:60ch;margin-bottom:32px}
+.src{color:var(--mut);font-size:14px;margin:28px 0 0}
+.num{font-family:var(--fh);font-stretch:75%;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:9;background:var(--g);color:#fff}
-nav .w{display:flex;align-items:center;gap:20px;height:60px}
-nav b{font-family:"Inter Tight",Inter,sans-serif;font-size:17px;white-space:nowrap}
-nav .scroll{display:flex;gap:4px;flex:1}
-nav .scroll a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px;white-space:nowrap;color:#d9eee5}
-nav .scroll a:hover,nav .scroll a:focus-visible{background:#0a5b4f;color:#fff;outline:none}
+nav{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff}
+nav .w{display:flex;align-items:center;gap:8px;height:56px}
+nav .home{font-family:var(--fh);font-weight:800;font-stretch:85%;font-size:18px;text-decoration:none;white-space:nowrap;padding:8px 8px 8px 0;flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;padding:10px 11px;min-height:44px;display:flex;align-items:center;border-radius:6px;font-size:15px;color:#cfe6dc;white-space:nowrap}
+.links a:hover{background:#0f5a4c;color:#fff}
+#pBtn{flex:none;background:var(--coral);color:#2a0d07;border:0;border-radius:6px;padding:0 14px;min-height:40px;font:600 15px var(--fb);cursor:pointer}
+@media(min-width:1000px){.links{-webkit-mask-image:none;mask-image:none}}
+@media(max-width:700px){#pBtn{display:none}}
 </style>
-<nav><div class="w"><b>Ransomwares</b><div class="scroll">
+<nav aria-label="Sommaire du site"><div class="w">
+<a class="home" href="../">Portfolio</a>
+<div class="links">
 <a href="#definition">Définition</a><a href="#chiffres">Chiffres</a><a href="#groupes">Groupes</a><a href="#actualite">Actualité</a><a href="#tendances">Tendances</a><a href="#proteger">Se protéger</a><a href="#critique">Esprit critique</a><a href="#veille">Ma veille</a><a href="#sources">Sources</a>
-</div><button id="pBtn" type="button">▶ Mode présentation</button></div></nav>
+</div>
+<button id="pBtn" type="button">Présenter</button>
+</div></nav>
 
 <style>
-.hero{background:var(--g);color:#fff;padding:56px 0 64px}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero small{color:var(--lime);font-weight:600}
-.hero h1{font-size:clamp(40px,6vw,64px);margin:.2em 0 .3em}
-.hero p{color:#cfe6dc;font-size:18px;max-width:34em}
-.pill{display:inline-block;margin-top:14px;background:#0a5b4f;color:var(--lime);padding:8px 14px;border-radius:99px;font-size:14px}
-.hero svg{width:100%;height:auto}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero svg{max-width:380px;margin:0 auto;display:block}}
+.hero{background:var(--green);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .who{color:var(--mint);font-size:16px;margin:0 0 10px}
+.hero h1{font-size:clamp(48px,6.6vw,96px);font-stretch:75%;line-height:.95;margin:0 0 20px;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero .sub{color:#d3ebe1;font-size:19px;max-width:32em}
+.period{display:inline-block;margin-top:8px;border-left:3px solid var(--coral);padding:4px 0 4px 12px;color:#fff;font-size:16px}
+.note{position:relative;font-family:var(--fm);font-size:13px;line-height:1.5}
+.cipher{margin:0;color:#7fb8a8;white-space:pre-wrap;word-break:break-all;opacity:.85;user-select:none;height:270px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.ransom{position:absolute;left:8%;right:8%;top:30%;background:var(--coral);color:#2a0d07;padding:20px 22px;border-radius:4px;box-shadow:0 18px 40px #0006;transform:rotate(-2deg);font-size:14px}
+.ransom b{display:block;font-family:var(--fh);font-stretch:85%;font-size:26px;line-height:1.05;margin-bottom:8px}
+.ransom svg{width:28px;height:28px;float:right;margin-left:12px}
+@media(max-width:760px){.hero{padding:40px 0 48px}.hero .w{grid-template-columns:1fr;gap:28px}.cipher{height:200px}.ransom b{font-size:22px}}
 </style>
 <header class="hero"><div class="w">
 <div>
-<small>Veille informatique · BTS SIO SISR · Ryad Hallalel</small>
-<h1>Les ransomwares</h1>
-<p>Rançongiciels : attaques, chiffres et tendances de 2026. Comment fonctionne la menace, qui sont les pirates et comment s'en protéger.</p>
-<span class="pill">Période étudiée : février à novembre 2026</span>
+<p class="who">Veille informatique de Ryad Hallalel, BTS SIO SISR</p>
+<h1 id="ttl"><span>Les</span><span>ransomwares</span></h1>
+<p class="sub">Rançongiciels : attaques, chiffres et tendances de 2026. Comment fonctionne la menace, qui sont les pirates et comment s'en protéger.</p>
+<span class="period">Période étudiée : février à novembre 2026</span>
 </div>
-<svg viewBox="0 0 420 340" role="img" aria-label="Fichiers chiffrés par un cadenas avec une demande de rançon">
-<g fill="none" stroke="#e6f5c8" stroke-width="2.5" opacity=".9">
-<path d="M40 60h70l20 20v110H40z"/><path d="M110 60v20h20"/>
-<path d="M150 30h70l20 20v110h-90z"/><path d="M220 30v20h20"/>
-<path d="M260 70h70l20 20v110h-90z"/><path d="M330 70v20h20"/>
-</g>
-<g fill="#e6f5c8" opacity=".55" font-family="monospace" font-size="11">
-<text x="50" y="110">x9#Q!</text><text x="50" y="130">@7f%k</text><text x="50" y="150">Zr&amp;2p</text>
-<text x="160" y="80">0x3fA</text><text x="160" y="100">#!kq9</text><text x="160" y="120">7&amp;Lm@</text>
-<text x="270" y="120">Qp$4z</text><text x="270" y="140">%%t8!</text><text x="270" y="160">k3#Ww</text>
-</g>
-<rect x="140" y="190" width="140" height="110" rx="16" fill="#ff6f59"/>
-<path d="M170 192v-28a40 40 0 0 1 80 0v28" fill="none" stroke="#ff6f59" stroke-width="16"/>
-<circle cx="210" cy="236" r="13" fill="#00463c"/><rect x="204" y="240" width="12" height="32" rx="4" fill="#00463c"/>
-<rect x="30" y="300" width="360" height="30" rx="8" fill="#0a5b4f"/>
-<text x="210" y="320" text-anchor="middle" fill="#e6f5c8" font-family="Inter,sans-serif" font-size="14" font-weight="600">Vos fichiers sont chiffrés. Payez pour la clé.</text>
-</svg>
+<div class="note" aria-hidden="true">
+<pre class="cipher">8f3a9c0e7b14d2aa6e5f9013c7bb42e1d8a06f39e5c2b7a41d09f6e38c52ab7d0e4f19a6c83b2d75e0f4a91c6b3e28d7f05a1c49e6b3d82f07a5c1e94b6d38a2f71c0e5b9d46a3f82c17e0b5d94a6f3c28e71b0d5a49f6c3e82b17d0a5f49c6e3b82d71a0f5c49e6b3d82a71f0c5e49b6d3a82f71c0e5b49d6a3f82c71e0b5d49a6f3c82e71b0d5a49f6c3e82b71d0a5f49c6e3b82d71a0f5c49e6b3d82a71f0c5e49b6d3a82f71c0e5b49d6a3f82c71e0b5d49a6f3c82e71b0d5a49f6c3e82b71d0a5f49c6e3b82d71a0f5c49e6b3d82a71f0c5e49b6d3a82f71c0e5b49d6a3f82c71e0b5d49a6f3c82e71b0d5a49f6c3e82b71d0a5f49c6e3b82d71a0f5c49e6b3d82a71f0c5e49b6d3a82f71c0e5b49d6a3f82c71e0b5d49a6f3c82e71b0d5a49f6c3e82b71d0a5f49c6e3b82d71a0f5c49e6b3d82a71f0c5e49b6d3a82f71c0e5b49d6a3f82c71e0b5d49a6f3c82e71b0d5a49f6c3e82b71d0a5f49c6e3b82d71a0f5c49e6b3d82a71f0c5e49b6d3a82f71c0e5b49d6a3f82c71e0b5d49a6f3c82e71b0d5a49f6c3e82b71d0a5f49c6e3b8</pre>
+<div class="ransom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Vos fichiers sont chiffrés.</b>Payez la rançon pour obtenir la clé, sinon vos données seront publiées.</div>
+</div>
 </div></header>
 
+<style>
+.defs{margin:0;border-top:2px solid var(--ink)}
+.defs div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.defs dt{font-family:var(--fh);font-stretch:85%;font-weight:700;font-size:21px;line-height:1.2}
+.defs dd{margin:0;max-width:60ch}
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.steps li{counter-increment:s;padding:0 18px 0 0;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font:800 18px var(--fh);margin-bottom:12px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:19px;left:40px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-family:var(--fh);font-stretch:85%;font-size:20px}
+.steps span{color:var(--mut);font-size:16px}
+@media(max-width:700px){.defs div{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;gap:24px 0}.steps li::after{display:none}}
+</style>
 <section id="definition"><div class="w">
 <h2>Un ransomware bloque ou vole les données, puis réclame une rançon</h2>
-<p class="k">C'est un logiciel malveillant qui vise une organisation : les pirates demandent de l'argent, souvent en cryptomonnaie.</p>
-<div class="grid">
-<div class="card"><h3>Chiffrer</h3><p>Les fichiers sont chiffrés et deviennent inutilisables. Seuls les pirates ont la clé.</p></div>
-<div class="card"><h3>Double extorsion</h3><p>La victime paie pour récupérer ses données, et pour qu'elles ne soient pas publiées.</p></div>
-<div class="card"><h3>Ransomware-as-a-service</h3><p>Le groupe loue son outil à des « affiliés » qui font les attaques, comme une franchise.</p></div>
-</div>
-<style>.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px;counter-reset:s}.steps div{border-top:4px solid var(--g);padding-top:12px;font-size:15px}.steps b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px}@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}}:root[data-theme=dark] .steps div,.steps div{border-color:light-dark(var(--g),var(--lime))}</style>
-<div class="steps">
-<div><b>1. Entrer</b>Faille VPN, mail piégé ou mot de passe volé.</div>
-<div><b>2. Explorer</b>Les pirates se déplacent dans le réseau.</div>
-<div><b>3. Voler</b>Ils copient les données importantes.</div>
-<div><b>4. Chiffrer</b>Ils bloquent tout et demandent la rançon.</div>
-</div>
+<p class="lede">C'est un logiciel malveillant qui vise une organisation : les pirates demandent de l'argent, souvent en cryptomonnaie.</p>
+<dl class="defs">
+<div><dt>Chiffrer</dt><dd>Les fichiers sont chiffrés et deviennent inutilisables. Seuls les pirates ont la clé.</dd></div>
+<div><dt>Double extorsion</dt><dd>La victime paie pour récupérer ses données, et pour qu'elles ne soient pas publiées.</dd></div>
+<div><dt>Ransomware-as-a-service</dt><dd>Le groupe loue son outil à des « affiliés » qui font les attaques, comme une franchise.</dd></div>
+</dl>
+<ol class="steps" aria-label="Les étapes d'une attaque">
+<li><b>Entrer</b><span>Faille VPN, mail piégé ou mot de passe volé.</span></li>
+<li><b>Explorer</b><span>Les pirates se déplacent dans le réseau.</span></li>
+<li><b>Voler</b><span>Ils copient les données importantes.</span></li>
+<li><b>Chiffrer</b><span>Ils bloquent tout et demandent la rançon.</span></li>
+</ol>
 <p class="src">Source : ANSSI (via CyberVeille)</p>
 </div></section>
 
 <style>
-#chiffres{background:var(--g);color:#fff;border:0}
-#chiffres .k,#chiffres .src{color:#bcd8cd}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0}
-.figs div{padding:20px 20px 20px 0;border-top:1px solid #1f6a5d}
-.figs b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(36px,5vw,52px);line-height:1.05;color:var(--lime)}
-.figs .hot b{color:var(--red)}
-.figs span{color:#d4ebe1;font-size:15px}
+#chiffres{background:var(--deep);color:#fff}
+#chiffres .lede,#chiffres .src{color:#b5d3c8}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #23584c}
+.figs div{padding:22px 24px 24px 0;border-bottom:1px solid #23584c}
+.figs .num{display:block;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--mint);margin-bottom:8px}
+.figs .hot .num{color:var(--coral)}
+.figs span{color:#d4ebe1;font-size:16px;display:block;max-width:24ch}
+@media(max-width:760px){.figs{grid-template-columns:1fr 1fr}.figs div{padding-right:14px}}
+@media(max-width:420px){.figs .num{font-size:38px}.figs span{font-size:15px}}
 </style>
 <section id="chiffres"><div class="w">
 <h2>Une menace record en 2026, mais moins de victimes qui paient</h2>
-<p class="k">Chiffres du 3e trimestre 2026 et de l'année 2025.</p>
+<p class="lede">Chiffres du 3e trimestre 2026 et de l'année 2025.</p>
 <div class="figs">
-<div class="hot"><b>2 627</b><span>attaques revendiquées au 3e trimestre 2026 (+61 % en un an)</span></div>
-<div><b>247</b><span>seulement confirmées par les victimes</span></div>
-<div><b>41 %</b><span>des attaques visent les États-Unis</span></div>
-<div><b>820 M$</b><span>de rançons payées en 2025 (environ −8 %)</span></div>
-<div><b>28 %</b><span>des victimes ont payé en 2025, un record à la baisse</span></div>
-<div class="hot"><b>59 556 $</b><span>rançon médiane payée en 2025 (12 738 $ en 2024)</span></div>
+<div class="hot"><b class="num">2&#8239;627</b><span>attaques revendiquées au 3e trimestre 2026 (+61&nbsp;% en un an)</span></div>
+<div><b class="num">247</b><span>seulement confirmées par les victimes</span></div>
+<div><b class="num">41&nbsp;%</b><span>des attaques visent les États-Unis</span></div>
+<div><b class="num">820&nbsp;M$</b><span>de rançons payées en 2025 (environ −8&nbsp;%)</span></div>
+<div><b class="num">28&nbsp;%</b><span>des victimes ont payé en 2025, un record à la baisse</span></div>
+<div class="hot"><b class="num">59&#8239;556&nbsp;$</b><span>rançon médiane payée en 2025 (12&#8239;738&nbsp;$ en 2024)</span></div>
 </div>
 <p class="src">Sources : Comparitech (T3 2026), Chainalysis (2025)</p>
 </div></section>
 
 <style>
-.bars{display:grid;gap:14px;margin-bottom:28px}
-.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 48px;gap:12px;align-items:center}
-.bar i{display:block;height:26px;border-radius:6px;background:var(--g)}
-:root .bar i{background:light-dark(var(--g),#3fa58f)}
-.bar b{font-family:"Inter Tight",Inter,sans-serif}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mut)}
-td:first-child{font-weight:600;white-space:nowrap}
-.down{color:var(--red);font-weight:600}
+.grp{width:100%;border-collapse:collapse}
+.grp th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:0 12px 10px 0;border-bottom:2px solid var(--ink)}
+.grp td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.grp td:first-child{font-family:var(--fh);font-stretch:85%;font-weight:700;font-size:20px;white-space:nowrap;width:9em}
+.bar{display:flex;align-items:center;gap:10px;width:15em;padding-top:5px}
+.bar i{display:block;height:14px;background:var(--green);border-radius:2px}
+:root[data-theme=dark] .bar i{background:#4fb39c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#4fb39c}}
+.bar span{font-family:var(--fm);font-size:14px}
+.down{color:var(--alert);font-weight:600}
+@media(max-width:700px){.grp thead{display:none}.grp tr{display:grid;grid-template-columns:1fr;padding:14px 0;border-bottom:1px solid var(--line)}.grp td{border:0;padding:3px 0;width:auto}.grp td:empty{display:none}.bar{width:100%}}
 </style>
 <section id="groupes"><div class="w">
 <h2>Qilin et The Gentlemen dominent, LockBit s'effondre</h2>
-<p class="k">Revendications au 3e trimestre 2026.</p>
-<div class="bars">
-<div class="bar"><b>Qilin</b><i style="width:100%"></i><span>357</span></div>
-<div class="bar"><b>The Gentlemen</b><i style="width:95.8%"></i><span>342</span></div>
-<div class="bar"><b>Clop</b><i style="width:13.4%"></i><span>48</span></div>
-</div>
-<table class="stack">
-<thead><tr><th>Groupe</th><th>Ce qu'il faut retenir</th></tr></thead>
+<p class="lede">Revendications au 3e trimestre 2026 et évolution de chaque groupe.</p>
+<table class="grp">
+<thead><tr><th>Groupe</th><th>Revendications T3 2026</th><th>Ce qu'il faut retenir</th></tr></thead>
 <tbody>
-<tr><td>Qilin</td><td>N°1 : 357 revendications au T3 2026, 21 % des souches en France en 2025</td></tr>
-<tr><td>The Gentlemen</td><td>Apparu en 2025 : 342 revendications au T3, environ 14 700 pare-feu piratés</td></tr>
-<tr><td>Akira</td><td>9 % des souches en France en 2025, <span class="down">en baisse au T3 2026 (−23 %)</span></td></tr>
-<tr><td>LockBit</td><td>Ancien leader, <span class="down">en forte baisse au T3 2026 (−51 %)</span></td></tr>
-<tr><td>Clop</td><td>De 1 à 48 attaques entre le T2 et le T3 2026, via une faille Oracle</td></tr>
+<tr><td>Qilin</td><td><div class="bar"><i style="width:80%"></i><span>357</span></div></td><td>N°1 : 357 revendications au T3 2026, 21&nbsp;% des souches en France en 2025</td></tr>
+<tr><td>The Gentlemen</td><td><div class="bar"><i style="width:76.6%"></i><span>342</span></div></td><td>Apparu en 2025 : 342 revendications au T3, environ 14&#8239;700 pare-feu piratés</td></tr>
+<tr><td>Clop</td><td><div class="bar"><i style="width:10.8%"></i><span>48</span></div></td><td>De 1 à 48 attaques entre le T2 et le T3 2026, via une faille Oracle</td></tr>
+<tr><td>Akira</td><td></td><td>9&nbsp;% des souches en France en 2025, <span class="down">en baisse au T3 2026 (−23&nbsp;%)</span></td></tr>
+<tr><td>LockBit</td><td></td><td>Ancien leader, <span class="down">en forte baisse au T3 2026 (−51&nbsp;%)</span></td></tr>
 </tbody></table>
 <p class="src">Sources : Comparitech, Check Point Research, ANSSI, Cyberattaque.org</p>
 </div></section>
 
 <style>
-.tl{display:grid;gap:0;border-left:3px solid var(--g);margin-left:6px}
-:root .tl{border-color:light-dark(var(--g),#3fa58f)}
-.tl div{position:relative;padding:0 0 26px 26px}
-.tl div::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
-.tl time{font-size:14px;color:var(--mut);font-weight:600}
-.tl h3{margin:.2em 0 .25em}.tl p{margin:0;max-width:62ch}
+#actualite{background:var(--soft)}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.tl li{position:relative;padding-top:34px}
+.tl li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--coral);box-sizing:border-box}
+.tl time{font-family:var(--fm);font-size:14px;color:var(--mut)}
+.tl h3{margin:.3em 0 .35em}.tl p{margin:0;font-size:16px}
+@media(max-width:860px){.tl{grid-template-columns:1fr;gap:0;padding-left:30px}.tl::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl li{padding:0 0 26px}.tl li::before{left:-30px;top:2px}}
 </style>
 <section id="actualite"><div class="w">
 <h2>Les faits marquants de 2026</h2>
-<p class="k">Quatre événements suivis pendant la veille.</p>
-<div class="tl">
-<div><time>15 mars 2026</time><h3>Panorama ANSSI 2025</h3><p>128 ransomwares en France (légère baisse), mais 196 vols de données (130 en 2024).</p></div>
-<div><time>16 octobre 2026</time><h3>Direwolf frappe au Pérou</h3><p>Le groupe revendique 2,5 To de données volées à l'assureur Interseguro.</p></div>
-<div><time>12 novembre 2026</time><h3>Groupe Alternance</h3><p>The Gentlemen revendique une attaque contre ce réseau de 70 campus. Non confirmée.</p></div>
-<div><time>13 novembre 2026</time><h3>Opération Endgame (Europol)</h3><p>3 réseaux de malwares démantelés, 235 serveurs saisis.</p></div>
-</div>
+<p class="lede">Quatre événements suivis pendant la veille.</p>
+<ol class="tl">
+<li><time datetime="2026-03-15">15 mars 2026</time><h3>Panorama ANSSI 2025</h3><p>128 ransomwares en France (légère baisse), mais 196 vols de données (130 en 2024).</p></li>
+<li><time datetime="2026-10-16">16 octobre 2026</time><h3>Direwolf frappe au Pérou</h3><p>Le groupe revendique 2,5&nbsp;To de données volées à l'assureur Interseguro.</p></li>
+<li><time datetime="2026-11-12">12 novembre 2026</time><h3>Groupe Alternance</h3><p>The Gentlemen revendique une attaque contre ce réseau de 70 campus. Non confirmée.</p></li>
+<li><time datetime="2026-11-13">13 novembre 2026</time><h3>Opération Endgame (Europol)</h3><p>3 réseaux de malwares démantelés, 235 serveurs saisis.</p></li>
+</ol>
 <p class="src">Sources : CyberVeille (ANSSI), LeMagIT, Cyberattaque.org, Cyberpress</p>
 </div></section>
 
+<style>
+.trends{list-style:none;margin:0;padding:0;counter-reset:t;columns:2 340px;column-gap:48px}
+.trends li{break-inside:avoid;counter-increment:t;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+.trends li::before{content:counter(t);font:800 34px/1 var(--fh);font-stretch:75%;color:var(--alert);grid-row:span 2}
+.trends b{font-family:var(--fh);font-stretch:85%;font-size:21px;line-height:1.2}
+.trends span{color:var(--mut);font-size:16px}
+</style>
 <section id="tendances"><div class="w">
 <h2>Cinq tendances à retenir</h2>
-<p class="k">Ce que montrent les chiffres et l'actualité de l'année.</p>
-<div class="grid">
-<div class="card"><h3>Plus d'attaques, moins de paiements</h3><p>Record d'attaques, mais seulement 28 % des victimes paient.</p></div>
-<div class="card"><h3>Un marché concentré</h3><p>71 groupes actifs ; les 10 premiers font plus de 70 % des victimes.</p></div>
-<div class="card"><h3>Le vol de données au centre</h3><p>Certains groupes ne chiffrent même plus, ils volent et menacent.</p></div>
-<div class="card"><h3>Des portes d'entrée connues</h3><p>Failles VPN et pare-feu, accès à distance, sous-traitants.</p></div>
-<div class="card"><h3>Les autorités réagissent</h3><p>Opération Endgame, sanctions contre des hébergeurs.</p></div>
-</div>
+<p class="lede">Ce que montrent les chiffres et l'actualité de l'année.</p>
+<ol class="trends">
+<li><b>Plus d'attaques, moins de paiements</b><span>Record d'attaques, mais seulement 28&nbsp;% des victimes paient.</span></li>
+<li><b>Un marché concentré</b><span>71 groupes actifs ; les 10 premiers font plus de 70&nbsp;% des victimes.</span></li>
+<li><b>Le vol de données au centre</b><span>Certains groupes ne chiffrent même plus, ils volent et menacent.</span></li>
+<li><b>Des portes d'entrée connues</b><span>Failles VPN et pare-feu, accès à distance, sous-traitants.</span></li>
+<li><b>Les autorités réagissent</b><span>Opération Endgame, sanctions contre des hébergeurs.</span></li>
+</ol>
 <p class="src">Sources : Comparitech, Check Point Research, ANSSI, Chainalysis</p>
 </div></section>
 
 <style>
-#proteger{background:var(--lime);color:#10201c;border:0}
-#proteger .k,#proteger .src{color:#3d5a50}
-#proteger .card{background:#fff}
-#proteger .card.top{background:var(--g);color:#fff}
+#proteger{background:var(--mint);color:#11241f}
+#proteger .lede,#proteger .src{color:#3a554c}
+.prot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.first{background:var(--green);color:#fff;padding:28px;border-radius:4px}
+.first h3{font-size:30px}.first p{margin:0;color:#d8eee5}
+.rest{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.rest li{padding:14px 0;border-top:1px solid #b5d6c3}
+.rest b{display:block;font-family:var(--fh);font-stretch:85%;font-size:19px}
+.rest span{font-size:16px;color:#2c4840}
+@media(max-width:760px){.prot{grid-template-columns:1fr;gap:20px}.rest{grid-template-columns:1fr}}
 </style>
 <section id="proteger"><div class="w">
 <h2>Se protéger : des sauvegardes hors ligne avant tout</h2>
-<p class="k">Six bonnes pratiques, reliées aux modes d'attaque cités par l'ANSSI.</p>
-<div class="grid">
-<div class="card top"><h3>Sauvegarder hors ligne</h3><p>Des sauvegardes débranchées du réseau et testées, plus un réseau segmenté.</p></div>
-<div class="card"><h3>Mettre à jour</h3><p>Appliquer vite les correctifs sur les VPN, pare-feu et serveurs.</p></div>
-<div class="card"><h3>Double authentification</h3><p>Une MFA robuste contre les mots de passe volés.</p></div>
-<div class="card"><h3>Former les utilisateurs</h3><p>Reconnaître les arnaques et les faux appels du support.</p></div>
-<div class="card"><h3>Surveiller l'accès à distance</h3><p>Contrôler les outils comme AnyDesk ou TeamViewer.</p></div>
-<div class="card"><h3>Limiter les prestataires</h3><p>Donner seulement les accès nécessaires aux sous-traitants.</p></div>
+<p class="lede">Six bonnes pratiques, reliées aux modes d'attaque cités par l'ANSSI.</p>
+<div class="prot">
+<div class="first"><h3>Sauvegarder hors ligne</h3><p>Des sauvegardes débranchées du réseau et testées, plus un réseau segmenté. Si les pirates ne peuvent pas les atteindre, on repart sans payer.</p></div>
+<ul class="rest">
+<li><b>Mettre à jour</b><span>Appliquer vite les correctifs sur les VPN, pare-feu et serveurs.</span></li>
+<li><b>Double authentification</b><span>Une MFA robuste contre les mots de passe volés.</span></li>
+<li><b>Former les utilisateurs</b><span>Reconnaître les arnaques et les faux appels du support.</span></li>
+<li><b>Surveiller l'accès à distance</b><span>Contrôler les outils comme AnyDesk ou TeamViewer.</span></li>
+<li><b>Limiter les prestataires</b><span>Donner seulement les accès nécessaires aux sous-traitants.</span></li>
+</ul>
 </div>
 </div></section>
 
 <style>
-.crit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
-.big{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(56px,9vw,96px);line-height:1;color:var(--red)}
-.crit ul{margin:0;padding-left:20px}.crit li{margin-bottom:12px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.ratio{font-size:clamp(80px,13vw,150px);line-height:.9;color:var(--alert);margin:0 0 8px}
+.ratio small{font-size:.32em;color:var(--mut)}
+.crit ul{margin:0;padding:0;list-style:none}
+.crit li{padding:14px 0 14px 22px;border-top:1px solid var(--line);position:relative}
+.crit li::before{content:"";position:absolute;left:0;top:26px;width:10px;height:2px;background:var(--alert)}
 @media(max-width:760px){.crit{grid-template-columns:1fr;gap:20px}}
 </style>
 <section id="critique"><div class="w crit">
-<div><h2>Revendiqué ne veut pas dire confirmé</h2><div class="big">247<span style="font-size:.4em;color:var(--mut)"> / 2 627</span></div><p class="k">attaques confirmées par les victimes au T3 2026</p></div>
+<div><h2>Revendiqué ne veut pas dire confirmé</h2><p class="num ratio">247<small> / 2&#8239;627</small></p><p class="lede" style="margin:0">attaques confirmées par les victimes au T3 2026</p></div>
 <ul>
 <li>Les pirates peuvent mentir pour faire peur ou se faire de la publicité.</li>
 <li>Toutes les cyberattaques ne sont pas des ransomwares (ex. : l'Établissement français du sang).</li>
@@ -217,63 +253,63 @@ td:first-child{font-weight:600;white-space:nowrap}
 </div></section>
 
 <style>
-#veille .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
-@media(max-width:860px){#veille .cols{grid-template-columns:1fr}}
+#veille{border-top:1px solid var(--line)}
+.vcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px}
 .feed{list-style:none;margin:0;padding:0}
-.feed li{padding:14px 0;border-bottom:1px solid var(--line)}
-.feed a{font-weight:600;text-decoration:none}.feed a:hover{text-decoration:underline}
-.feed small{display:block;color:var(--mut);font-size:13px}
-.flux li{display:flex;flex-direction:column}
-.flux code{font-size:13px;color:var(--mut)}
-.note{font-size:13px;color:var(--mut)}
+.feed li{padding:12px 0;border-bottom:1px solid var(--line)}
+.feed a{font-weight:600;text-decoration:none;display:block}
+.feed a:hover{text-decoration:underline}
+.feed small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.flux code{display:block;font-family:var(--fm);font-size:13px;color:var(--mut);overflow-wrap:anywhere;margin-top:2px}
+.upd{font-size:14px;color:var(--mut);margin-top:14px}
+@media(max-width:860px){.vcols{grid-template-columns:1fr;gap:32px}}
 </style>
 <section id="veille"><div class="w">
 <h2>Ma veille : les derniers articles</h2>
-<p class="k">Les articles s'affichent depuis mes flux RSS quand le site est en ligne ; sinon, la liste montre mes articles de veille.</p>
-<div class="cols">
-<div><h3 id="feedTitle">Mes articles de veille</h3><ul class="feed" id="feed"></ul><p class="note" id="feedNote"></p></div>
+<p class="lede">Les articles de mes flux RSS, mis à jour automatiquement chaque lundi matin.</p>
+<div class="vcols">
+<div><h3 id="feedTitle">Mes articles de veille</h3><ul class="feed" id="feed" aria-live="polite"></ul><p class="upd" id="feedNote">Chargement des flux…</p></div>
 <div><h3>Mes flux RSS</h3>
-<ul class="feed flux">
-<li><a href="https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites">Cybermalveillance.gouv.fr</a><code>cybermalveillance.gouv.fr/feed/atom-flux-actualites</code></li>
-<li><a href="https://cert.cyber.gouv.fr/flux-rss/">CERT-FR (ANSSI)</a><code>cert.cyber.gouv.fr/flux-rss/</code></li>
-<li><a href="https://www.zataz.com/feed/">Zataz</a><code>zataz.com/feed/</code></li>
-<li><a href="https://www.it-connect.fr/feed/">IT-Connect</a><code>it-connect.fr/feed/</code></li>
-<li><a href="https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml">Le Monde Informatique – Sécurité</a><code>lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml</code></li>
-<li><a href="https://www.bleepingcomputer.com/feed/">BleepingComputer</a><code>bleepingcomputer.com/feed/</code></li>
-</ul></div>
+<ul class="feed flux" id="flux"></ul></div>
 </div>
 </div></section>
 
 <style>
-.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 24px;list-style:none;padding:0;margin:0}
-.srcs li{padding:12px 0;border-bottom:1px solid var(--line)}
-.srcs small{color:var(--mut)}
-footer{background:var(--g);color:#cfe6dc;padding:28px 0;font-size:14px}
+#sources{background:var(--soft)}
+.srcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:n}
+.srcs li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+.srcs li::before{content:counter(n);font-family:var(--fm);color:var(--mut);font-size:14px;padding-top:2px}
+.srcs a{font-weight:600}
+.srcs small{color:var(--mut);font-size:14px}
+@media(max-width:700px){.srcs{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#cfe6dc;padding:28px 0;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 <section id="sources"><div class="w">
 <h2>Mes sources</h2>
 <ol class="srcs" id="srcs"></ol>
 </div></section>
-<footer><div class="w">Ryad Hallalel · BTS SIO SISR · Veille informatique 2026 — Les ransomwares · <a href="../">Retour au portfolio</a></div></footer>
+<footer><div class="w"><span>Ryad Hallalel, BTS SIO SISR. Veille informatique 2026 sur les ransomwares.</span><a href="../">Retour au portfolio</a></div></footer>
 
 <style>
-#pBtn{margin-left:auto;flex:none;background:var(--lime);color:#00463c;border:0;border-radius:8px;padding:9px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
-#pBar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;background:#00463c;color:#fff;border-radius:99px;padding:6px;gap:6px;align-items:center;box-shadow:0 6px 24px #0005}
-#pBar button{background:#0a5b4f;color:#fff;border:0;border-radius:99px;min-width:44px;height:44px;font-size:18px;cursor:pointer}
-#pBar span{padding:0 10px;font-size:14px;min-width:64px;text-align:center}
-body.pres nav{display:none}
-body.pres #pBar{display:flex}
-body.pres{height:100vh;overflow-y:hidden}
-body.pres .slide{height:100vh;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:40px 0 90px;border:0}
-body.pres .slide>.w{width:100%;zoom:1.15}
-body.pres footer{display:none}
-html.pres{scroll-padding-top:0;scroll-behavior:auto}
-@media(max-width:700px){#pBtn{display:none}body.pres .slide>.w{zoom:1}}
+#pBar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;background:var(--deep);color:#fff;border-radius:99px;padding:6px;gap:6px;align-items:center;box-shadow:0 6px 24px #0006}
+#pBar button{background:#11594b;color:#fff;border:0;border-radius:99px;min-width:44px;height:44px;font-size:20px;cursor:pointer}
+#pBar span{padding:0 10px;font:500 14px var(--fm);min-width:64px;text-align:center}
+html.pres,html.pres body{overflow:hidden;height:100%;scroll-behavior:auto}
+html.pres nav,html.pres footer{display:none}
+html.pres #pBar{display:flex}
+html.pres .slide{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:28px 0 84px;border:0}
+html.pres .slide>.w{width:100%;max-width:1240px}
+html.pres #veille .feed li:nth-child(n+6),html.pres #veille .flux li:nth-child(n+5),html.pres #veille .upd{display:none}
+html.pres .src{margin-top:16px}
+html.pres .lede{margin-bottom:22px}
 </style>
-<div id="pBar" role="toolbar" aria-label="Présentation"><button id="pPrev" aria-label="Diapo précédente">‹</button><span id="pNum"></span><button id="pNext" aria-label="Diapo suivante">›</button><button id="pExit" aria-label="Quitter la présentation">✕</button></div>
+<div id="pBar" role="toolbar" aria-label="Commandes de la présentation"><button id="pPrev" type="button" aria-label="Diapo précédente">‹</button><span id="pNum" aria-live="polite"></span><button id="pNext" type="button" aria-label="Diapo suivante">›</button><button id="pExit" type="button" aria-label="Quitter la présentation">✕</button></div>
 
 <script>
 {
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext='target="_blank" rel="noopener"';
 const S=[
 ['Cyberpress','13/11/2026','https://cyberpress.org','Opération Endgame (Europol)'],
 ['Cyberattaque.org','12/11/2026','https://cyberattaque.org','Groupe Alternance'],
@@ -283,40 +319,61 @@ const S=[
 ['Check Point Research','11/05/2026','https://research.checkpoint.com','State of ransomware T1 2026'],
 ['CyberVeille (rapport ANSSI)','15/03/2026','https://cyberveille.ch','Panorama ANSSI 2025'],
 ['Chainalysis','26/02/2026','https://www.chainalysis.com','Crypto ransomware 2026']];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('srcs').innerHTML=S.map(s=>`<li><a href="${s[2]}">${esc(s[0])}</a> <small>· ${s[1]}</small><br>${esc(s[3])}</li>`).join('');
-const feed=document.getElementById('feed');
-feed.innerHTML=S.map(s=>`<li><a href="${s[2]}">${esc(s[3])}</a><small>${esc(s[0])} · ${s[1]}</small></li>`).join('');
-// Flux RSS : flux.json est mis à jour automatiquement chaque lundi matin
-fetch('flux.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+const F=[
+['Cybermalveillance.gouv.fr','https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites'],
+['CERT-FR (ANSSI)','https://cert.cyber.gouv.fr/flux-rss/'],
+['Zataz','https://www.zataz.com/feed/'],
+['IT-Connect','https://www.it-connect.fr/feed/'],
+['Le Monde Informatique, sécurité','https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml'],
+['BleepingComputer','https://www.bleepingcomputer.com/feed/']];
+document.getElementById('srcs').innerHTML=S.map(s=>`<li><div><a href="${s[2]}" ${ext}>${esc(s[0])}</a> <small>${s[1]}</small><br>${esc(s[3])}</div></li>`).join('');
+document.getElementById('flux').innerHTML=F.map(f=>`<li><a href="${f[1]}" ${ext}>${esc(f[0])}</a><code>${esc(f[1].replace('https://',''))}</code></li>`).join('');
+const feed=document.getElementById('feed'),note=document.getElementById('feedNote');
+const fallback=()=>{feed.innerHTML=S.map(s=>`<li><a href="${s[2]}" ${ext}>${esc(s[3])}</a><small>${esc(s[0])}, ${s[1]}</small></li>`).join('')};
+fetch('flux.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   const items=(j.items||[]).slice().sort((a,b)=>new Date(b.d)-new Date(a.d));
-  if(!items.length)return;
+  if(!items.length)throw 0;
   document.getElementById('feedTitle').textContent='Derniers articles de mes flux';
-  feed.innerHTML=items.slice(0,12).map(i=>{const d=new Date(i.d);return `<li><a href="${esc(i.l)}">${esc(i.t)}</a><small>${esc(i.s)} · ${isNaN(d)?'':d.toLocaleDateString('fr-FR')}</small></li>`}).join('');
+  feed.innerHTML=items.slice(0,10).map(i=>{const d=new Date(i.d);return `<li><a href="${esc(i.l)}" ${ext}>${esc(i.t)}</a><small>${esc(i.s)}${isNaN(d)?'':', '+d.toLocaleDateString('fr-FR')}</small></li>`}).join('');
   const m=new Date(j.maj+'T12:00:00');
-  document.getElementById('feedNote').textContent='Mis à jour le '+(isNaN(m)?j.maj:m.toLocaleDateString('fr-FR'))+' · mise à jour automatique chaque lundi.';
-}).catch(()=>{document.getElementById('feedNote').textContent='Flux indisponibles ici : affichage de mes articles de veille.'});
+  note.textContent='Mis à jour le '+(isNaN(m)?j.maj:m.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))+'. Prochaine mise à jour lundi.';
+}).catch(()=>{fallback();note.textContent='Les flux ne sont pas disponibles ici : voici mes articles de veille.'});
+
+// Titre qui se « déchiffre » au chargement (désactivé si l'utilisateur limite les animations)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const h=document.getElementById('ttl'),spans=[...h.querySelectorAll('span')],orig=spans.map(s=>s.textContent),G='0123456789abcdef#%&$@';
+  h.setAttribute('aria-label',orig.join(' '));
+  const t0=performance.now(),dur=1100;
+  const tick=t=>{const k=Math.min(1,(t-t0)/dur);spans.forEach((s,i)=>{const txt=orig[i],n=Math.floor(txt.length*k);s.textContent=txt.slice(0,n)+[...txt.slice(n)].map(()=>G[Math.random()*G.length|0]).join('')});if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
 
 // Mode présentation : chaque section devient une diapo
+const root=document.documentElement;
 const slides=[document.querySelector('.hero'),...document.querySelectorAll('section')];
 slides.forEach(s=>s.classList.add('slide'));
 let cur=0;
 const num=document.getElementById('pNum');
+const on=()=>root.classList.contains('pres');
+// Réduit une diapo trop haute pour qu'elle tienne sur l'écran
+const fit=()=>{slides.forEach(s=>{const w=s.querySelector('.w');w.style.zoom='';if(!on())return;const room=innerHeight-112,h=w.scrollHeight;if(h>room)w.style.zoom=Math.max(.6,room/h).toFixed(3)})};
 const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({block:'start'});num.textContent=(cur+1)+' / '+slides.length};
-const start=()=>{document.body.classList.add('pres');document.documentElement.classList.add('pres');try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}go(0)};
-const stop=()=>{document.body.classList.remove('pres');document.documentElement.classList.remove('pres');try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}slides[cur].scrollIntoView({block:'start'})};
+const start=()=>{root.classList.add('pres');fit();try{const p=root.requestFullscreen&&root.requestFullscreen();p&&p.catch(()=>{})}catch(e){}go(0)};
+const stop=()=>{root.classList.remove('pres');fit();try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch(()=>{})}}catch(e){}slides[cur].scrollIntoView({block:'start'})};
 document.getElementById('pBtn').addEventListener('click',start);
 document.getElementById('pPrev').addEventListener('click',()=>go(cur-1));
 document.getElementById('pNext').addEventListener('click',()=>go(cur+1));
 document.getElementById('pExit').addEventListener('click',stop);
 document.addEventListener('keydown',e=>{
-  if(!document.body.classList.contains('pres'))return;
+  if(!on())return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(slides.length-1)}
   else if(e.key==='Escape')stop();
 });
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pres'))stop()});
-addEventListener('resize',()=>{if(document.body.classList.contains('pres'))slides[cur].scrollIntoView({block:'start'})});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&on())stop()});
+const ro=new ResizeObserver(()=>{if(on()){fit();slides[cur].scrollIntoView({block:'start'})}});ro.observe(root);
 }
 </script>
 </body>
