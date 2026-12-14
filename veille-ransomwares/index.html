@@ -291,6 +291,44 @@ nav .home{color:var(--ink);font-weight:600;font-size:15px;padding:12px 10px 12px
 </div></section>
 
 <style>
+.story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+.tline{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tline li{position:relative;padding:0 0 18px}
+.tline li:last-child{padding-bottom:0}
+.tline li::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--btn)}
+.tline time{font-size:14px;font-weight:600;color:var(--mut)}
+.tline b{display:block;font-size:17px;margin:2px 0}
+.tline span{display:block;color:var(--mut);font-size:15px;line-height:1.45}
+.know{display:grid;gap:16px;align-content:start}
+.know .card{background:var(--card);padding:22px 24px}
+.know h3{font-size:17px;margin-bottom:8px}
+.know ul{margin:0;padding-left:18px;font-size:15px;color:var(--mut)}
+.know li{margin-bottom:4px}
+.know .dark{background:var(--inv);color:var(--invInk)}
+.know .dark p{margin:0;font-size:15px;opacity:.85}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+</style>
+<section id="chu" class="alt" data-t="Une attaque récente"><div class="w">
+<h2>Le CHU de la Guadeloupe à l'arrêt.</h2>
+<p class="lede">Un samedi soir de novembre 2026, le grand hôpital de la Guadeloupe perd son informatique. Deux semaines plus tard, certains soins contre le cancer ne sont toujours pas assurés.</p>
+<div class="story">
+<div class="card"><ol class="tline">
+<li><time datetime="2026-11-21">Samedi 21 novembre, vers 21 h</time><b>Tout s'arrête</b><span>Logiciels, téléphones et bases de données ne marchent plus sur les 3 sites. On croit à une panne, mais les données sont chiffrées : c'est une attaque.</span></li>
+<li><time datetime="2026-11-22">Dimanche 22 novembre</time><b>Plan blanc</b><span>Retour au papier et aux coursiers. Opérations, consultations et imagerie reportées jusqu'au 27 novembre. Il faut appeler le 15 avant de venir aux urgences.</span></li>
+<li><time datetime="2026-11-23">Lundi 23 novembre</time><b>Enquête</b><span>Le parquet de Paris confie l'enquête à l'Office anti-cybercriminalité. L'ANSSI aide l'hôpital.</span></li>
+<li><time datetime="2026-12-02">2 décembre</time><b>Reprise lente</b><span>La chirurgie reprend peu à peu et le téléphone revient. Mais la chimiothérapie est de nouveau suspendue et la radiothérapie reste interrompue.</span></li>
+</ol></div>
+<div class="know">
+<div class="card"><h3>Ce qu'on sait</h3><ul><li>Les données ont été chiffrées : l'attaque est volontaire.</li><li>Elle a eu lieu en plein déménagement vers le nouveau site de Belle-Plaine.</li><li>Piste : un prestataire informatique piraté quelques mois avant.</li></ul></div>
+<div class="card"><h3>Ce qu'on ne sait pas</h3><ul><li>Le ransomware n'est pas confirmé et aucun groupe n'a revendiqué.</li><li>Aucun vol de données médicales n'est confirmé.</li></ul></div>
+<div class="card dark"><p>Le lien avec ma veille : l'entrée par un sous-traitant, c'est la tendance n°4. D'où l'importance de limiter les accès des prestataires.</p></div>
+</div>
+</div>
+<p class="src">Sources : Solutions Numériques (23/11/2026), Le Quotidien du Médecin (23/11/2026), Mediaterranee (24/11/2026), Caducee.net (03/12/2026)</p>
+</div></section>
+
+<style>
 .trends{list-style:none;margin:0;padding:0;counter-reset:t;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .trends li{counter-increment:t;display:grid;grid-template-columns:48px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}
 .trends li::before{content:counter(t);font:700 28px/1.1 var(--fd);color:var(--mut);grid-row:span 2}
@@ -298,7 +336,7 @@ nav .home{color:var(--ink);font-weight:600;font-size:15px;padding:12px 10px 12px
 .trends span{color:var(--mut);font-size:16px}
 @media(max-width:760px){.trends{grid-template-columns:1fr}}
 </style>
-<section id="tendances" class="alt" data-t="Tendances"><div class="w">
+<section id="tendances" data-t="Tendances"><div class="w">
 <h2>Cinq tendances à retenir.</h2>
 <p class="lede">Ce que montrent les chiffres et l'actualité de l'année.</p>
 <ol class="trends">
@@ -505,7 +543,10 @@ document.getElementById('navlinks').innerHTML=['sommaire',...parts.map(s=>s.id)]
 // Sources : date ISO, nom, lien, sujet, type, fiabilité (3 élevée, 2 bonne, 1 moyenne), raison
 const S=[
 {d:'2026-12-07',n:'Le Big Data',l:'https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees',s:'Clinique Bizet : près de 150 opérations annulées',t:'Site d\'actualité tech',f:1,w:'Article rapide, peu de sources citées : à recouper avec la presse nationale.',nw:1},
+{d:'2026-12-03',n:'Caducee.net',l:'https://www.caducee.net/actualite-medicale/17008/cyberattaques-a-l-hopital-soins-suspendus-en-guadeloupe-messagerie-coupee-a-cadillac-donnees-volees-a-bordeaux.html',s:'CHU de la Guadeloupe : suivi des soins',t:'Presse santé',f:2,w:'Site d\'actualité médicale qui suit les communiqués du CHU jour après jour.',nw:1},
 {d:'2026-12-02',n:'Comparitech',l:'https://comparitech.com/news/ransomware-roundup-november-2026',s:'Ransomware roundup novembre 2026',t:'Étude d\'entreprise',f:2,w:'Méthode publiée chaque mois et sépare revendiqué / confirmé, mais compte surtout des revendications.',nw:1},
+{d:'2026-11-24',n:'Mediaterranee',l:'https://www.mediaterranee.com/2422026-chu-de-guadeloupe-pirate-des-soins-reportes-jusquau-27-novembre.html',s:'CHU de la Guadeloupe : ouverture de l\'enquête',t:'Site d\'actualité',f:1,w:'Site d\'information généraliste, mais il cite le communiqué du parquet de Paris.',nw:1},
+{d:'2026-11-23',n:'Solutions Numériques',l:'https://www.solutions-numeriques.com/?p=251745',s:'CHU de la Guadeloupe : la piste du prestataire',t:'Presse spécialisée',f:2,w:'Presse IT française qui précise bien ce qui est confirmé ou non.',nw:1},
 {d:'2026-11-23',n:'Le Quotidien du Médecin',l:'https://www.lequotidiendumedecin.fr/hopital/le-chu-de-guadeloupe-victime-dune-cyberattaque-de-grande-ampleur',s:'CHU de la Guadeloupe',t:'Presse professionnelle',f:3,w:'Journal médical reconnu qui cite directement la direction du CHU.',nw:1},
 {d:'2026-11-13',n:'Cyberpress',l:'https://cyberpress.org',s:'Opération Endgame (Europol)',t:'Presse spécialisée',f:1,w:'Petit site spécialisé : l\'info vient d\'Europol, mieux vaut lire le communiqué officiel.'},
 {d:'2026-11-12',n:'Cyberattaque.org',l:'https://cyberattaque.org',s:'Groupe Alternance',t:'Presse spécialisée',f:1,w:'Relaie des revendications de pirates, pas toujours confirmées.'},
