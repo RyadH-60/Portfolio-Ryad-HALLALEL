@@ -361,26 +361,18 @@ nav .home{color:var(--ink);font-weight:600;font-size:15px;padding:12px 10px 12px
 </div></section>
 
 <style>
-.vcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
-.vcols .card{background:var(--alt)}
-.feed{list-style:none;margin:0;padding:0}
-.feed li{padding:14px 0;border-bottom:1px solid var(--line)}
-.feed li:last-child{border-bottom:0}
-.feed a{font-weight:600;display:block;color:var(--ink)}
-.feed a:hover{color:var(--accent)}
-.feed small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
-.flux a{color:var(--accent)}
-.flux small{overflow-wrap:anywhere}
-.upd{font-size:14px;color:var(--mut);margin:12px 0 0}
-.vcols h3{font-size:19px;margin-bottom:6px}
-@media(max-width:860px){.vcols{grid-template-columns:1fr}}
+.fluxt td:nth-child(1) a{font-weight:600}
+.fluxt td:nth-child(1) small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere;font-weight:400}
+.fluxt td:nth-child(4){color:var(--mut);font-size:15px}
+@media(max-width:700px){.fluxt thead{display:none}.fluxt tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.fluxt td{border:0;padding:0}.fluxt td:nth-child(1){grid-column:1}.fluxt td:nth-child(2){grid-column:1;grid-row:2}.fluxt td:nth-child(3){grid-column:2;grid-row:1}.fluxt td:nth-child(4){grid-column:1/3}}
 </style>
-<section id="veille" data-t="Ma veille"><div class="w">
-<h2>Ma veille : les derniers articles.</h2>
-<p class="lede">Les articles de mes flux RSS, mis à jour automatiquement chaque lundi matin.</p>
-<div class="vcols">
-<div class="card"><h3 id="feedTitle">Mes articles de veille</h3><ul class="feed" id="feed" aria-live="polite"></ul><p class="upd" id="feedNote">Chargement des flux…</p></div>
-<div class="card"><h3>Mes flux RSS</h3><ul class="feed flux" id="flux"></ul></div>
+<section id="veille" data-t="Mes flux RSS"><div class="w">
+<h2>Mes flux RSS et leur fiabilité.</h2>
+<p class="lede">Les six flux que je suis dans mon agrégateur pour être prévenu des nouvelles attaques. Triés du plus fiable au moins fiable.</p>
+<div class="card" style="background:var(--alt)">
+<table class="tbl fluxt sort" id="fluxt">
+<thead><tr><th data-k="n"><button type="button">Flux</button></th><th data-k="t"><button type="button">Type</button></th><th aria-sort="descending" data-k="f"><button type="button">Fiabilité</button></th><th>Pourquoi</th></tr></thead>
+<tbody></tbody></table>
 </div>
 </div></section>
 
@@ -431,6 +423,50 @@ nav .home{color:var(--ink);font-weight:600;font-size:15px;padding:12px 10px 12px
 </div>
 <p class="legend"><span>3 barres : élevée, informations vérifiées</span><span>2 barres : bonne, mais à mettre en contexte</span><span>1 barre : moyenne, à recouper</span></p>
 </div></section>
+<style>
+.method{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:m}
+.method li{counter-increment:m;background:var(--card);border-radius:18px;padding:20px}
+.method li::before{content:counter(m);display:block;font:700 28px/1 var(--fd);color:var(--mut);margin-bottom:10px}
+.method b{display:block;font-size:17px;margin-bottom:4px}
+.method span{color:var(--mut);font-size:15px;display:block;line-height:1.45}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.tools .tag{background:var(--card);font-size:14px;padding:6px 14px}
+@media(max-width:900px){.method{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.method{grid-template-columns:1fr}}
+</style>
+<section id="methode" class="alt" data-t="Ma méthode"><div class="w">
+<h2>Comment j'ai trouvé mes sources.</h2>
+<p class="lede">Ma veille a suivi cinq étapes, de février à décembre 2026.</p>
+<ol class="method">
+<li><b>Choisir les mots-clés</b><span>« ransomware », « rançongiciel », puis le nom des groupes : Qilin, Akira, LockBit, The Gentlemen.</span></li>
+<li><b>S'abonner aux flux RSS</b><span>Six flux réunis dans un agrégateur, pour voir chaque nouvelle attaque sans tout chercher à la main.</span></li>
+<li><b>Lire les rapports chiffrés</b><span>Le panorama de l'ANSSI et les bilans de Comparitech, Check Point et Chainalysis.</span></li>
+<li><b>Vérifier</b><span>Croiser au moins deux sources, noter la date, séparer ce qui est revendiqué de ce qui est confirmé.</span></li>
+<li><b>Trier et présenter</b><span>Classer les sources par date et par fiabilité, puis garder l'essentiel pour l'exposé.</span></li>
+</ol>
+<div class="tools" aria-label="Types de sources utilisées"><span class="tag">Sources officielles</span><span class="tag">Études d'entreprises de sécurité</span><span class="tag">Presse spécialisée</span><span class="tag">Presse généraliste</span><span class="tag">Flux RSS</span></div>
+</div></section>
+
+<style>
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.learn .card{background:var(--alt)}
+.learn h3{font-size:20px}.learn p{margin:0;color:var(--mut);font-size:16px}
+.concl{margin-top:16px;background:var(--inv);color:var(--invInk);border-radius:18px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.concl p{margin:0;font-size:19px;line-height:1.45;opacity:.9}
+.concl b{font-family:var(--fd);font-size:28px;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:760px){.learn{grid-template-columns:1fr}.concl{grid-template-columns:1fr}}
+</style>
+<section id="appris" data-t="Ce que j'ai appris"><div class="w">
+<h2>Ce que cette veille m'a appris.</h2>
+<p class="lede">Au-delà des ransomwares, cette veille m'a appris à travailler comme un professionnel de l'informatique.</p>
+<div class="learn">
+<div class="card"><h3>Suivre l'actualité régulièrement</h3><p>Les menaces changent vite : un groupe peut passer de 1 à 48 attaques en un trimestre, et un nouveau groupe peut devenir n°1 en un mois.</p></div>
+<div class="card"><h3>Chercher des sources fiables et les comparer</h3><p>Une source officielle, une étude et un article de presse ne donnent pas le même niveau de preuve.</p></div>
+<div class="card"><h3>Ne pas croire tout ce qu'on lit</h3><p>Une attaque revendiquée n'est pas toujours vraie : seulement 247 sur 2&#8239;627 ont été confirmées au 3e trimestre.</p></div>
+<div class="card"><h3>La sécurité concerne tout le monde</h3><p>En SISR, mises à jour, double authentification et sauvegardes hors ligne feront partie de mon travail de tous les jours.</p></div>
+</div>
+<div class="concl"><p>Les ransomwares restent une menace très forte en 2026, mais de bonnes pratiques permettent vraiment de limiter les dégâts.</p><b>Merci. Des questions&nbsp;?</b></div>
+</div></section>
 <footer><div class="w"><span>Ryad Hallalel, BTS SIO SISR. Veille informatique 2026 sur les ransomwares.</span><a href="../">Retour au portfolio</a></div></footer>
 
 <style>
@@ -447,10 +483,9 @@ html.pres .slide{display:none}
 html.pres .slide.cur{display:flex;flex-direction:column;justify-content:center;position:fixed;inset:0;z-index:20;padding:32px 0 96px;overflow:hidden;animation:fade .3s ease}
 html.pres .slide.cur:not(.alt){background:var(--bg)}
 html.pres .slide>.w{width:100%}
-html.pres #veille .feed li:nth-child(n+6),html.pres #veille .flux li:nth-child(n+5),html.pres #veille .upd{display:none}
 html.pres .lede{margin-bottom:28px}
 html.pres .sbar{display:none}
-html.pres .sort td{padding-top:7px;padding-bottom:7px;font-size:15px}html.pres .fiab td:nth-child(4){font-size:14px;line-height:1.35}html.pres .legend{display:none}html.pres .sort .card,html.pres #sources .card,html.pres #fiabilite .card{padding:16px 24px}
+html.pres .sort td{padding-top:7px;padding-bottom:7px;font-size:15px}html.pres .fiab td:nth-child(4),html.pres .fluxt td:nth-child(4){font-size:14px;line-height:1.35}html.pres .legend{display:none}html.pres .sort .card,html.pres #sources .card,html.pres #fiabilite .card{padding:16px 24px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 </style>
 <div id="pBar" role="toolbar" aria-label="Commandes de la présentation"><button id="pPrev" type="button" aria-label="Diapo précédente">‹</button><span id="pNum" aria-live="polite"></span><button id="pNext" type="button" aria-label="Diapo suivante">›</button><button id="pExit" type="button" aria-label="Quitter la présentation">✕</button></div>
@@ -482,44 +517,30 @@ const S=[
 {d:'2026-03-15',n:'CyberVeille (rapport ANSSI)',l:'https://cyberveille.ch',s:'Panorama ANSSI 2025',t:'Officielle (via un résumé)',f:2,w:'L\'ANSSI est la source la plus fiable, mais je l\'ai lue via un résumé.'},
 {d:'2026-02-26',n:'Chainalysis',l:'https://www.chainalysis.com',s:'Crypto ransomware 2026',t:'Étude d\'entreprise',f:2,w:'Suit les paiements en cryptomonnaie, mais les montants restent partiels.'}];
 const F=[
-['Cybermalveillance.gouv.fr','https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites'],
-['CERT-FR (ANSSI)','https://cert.cyber.gouv.fr/flux-rss/'],
-['Zataz','https://www.zataz.com/feed/'],
-['IT-Connect','https://www.it-connect.fr/feed/'],
-['Le Monde Informatique, sécurité','https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml'],
-['BleepingComputer','https://www.bleepingcomputer.com/feed/']];
-document.getElementById('flux').innerHTML=F.map(f=>`<li><a href="${f[1]}" ${ext}>${esc(f[0])}</a><small>${esc(f[1].replace('https://',''))}</small></li>`).join('');
+{n:'CERT-FR (ANSSI)',l:'https://cert.cyber.gouv.fr/flux-rss/',t:'Officielle',f:3,w:'Alertes et avis de sécurité de l\'agence nationale : informations vérifiées.'},
+{n:'Cybermalveillance.gouv.fr',l:'https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites',t:'Officielle',f:3,w:'Dispositif de l\'État pour aider les victimes : conseils fiables, mais peu d\'actualités par semaine.'},
+{n:'BleepingComputer',l:'https://www.bleepingcomputer.com/feed/',t:'Presse spécialisée',f:3,w:'Référence internationale sur les ransomwares, souvent la première à donner l\'info, avec des preuves.'},
+{n:'Le Monde Informatique, sécurité',l:'https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml',t:'Presse spécialisée',f:2,w:'Presse IT française reconnue, mais reprend souvent des infos déjà publiées ailleurs.'},
+{n:'IT-Connect',l:'https://www.it-connect.fr/feed/',t:'Site technique',f:2,w:'Articles techniques clairs en français, mais pas uniquement sur la sécurité.'},
+{n:'Zataz',l:'https://www.zataz.com/feed/',t:'Blog spécialisé',f:1,w:'Très rapide sur les fuites de données, mais relaie parfois des revendications non vérifiées.'}];
 
 // Tableau triable générique
-const sortable=(id,row,init)=>{
+const sortable=(id,row,init,data=S)=>{
   const tb=document.querySelector('#'+id+' tbody'),ths=[...document.querySelectorAll('#'+id+' th[data-k]')];
   const st={k:init.k,dir:init.dir,filter:()=>true};
   const cmp=(a,b)=>{const x=a[st.k],y=b[st.k];const r=typeof x==='number'?x-y:String(x).localeCompare(String(y),'fr');return r*st.dir||a.n.localeCompare(b.n,'fr')};
-  const draw=()=>{tb.innerHTML=S.filter(st.filter).sort(cmp).map(row).join('');ths.forEach(th=>{if(th.dataset.k===st.k)th.setAttribute('aria-sort',st.dir>0?'ascending':'descending');else th.removeAttribute('aria-sort')})};
+  const draw=()=>{tb.innerHTML=data.filter(st.filter).sort(cmp).map(row).join('');ths.forEach(th=>{if(th.dataset.k===st.k)th.setAttribute('aria-sort',st.dir>0?'ascending':'descending');else th.removeAttribute('aria-sort')})};
   ths.forEach(th=>th.querySelector('button').addEventListener('click',()=>{const k=th.dataset.k;if(k===st.k)st.dir=-st.dir;else{st.k=k;st.dir=(k==='d'||k==='f')?-1:1}draw()}));
   draw();return {st,draw};
 };
 const src=sortable('srct',x=>`<tr><td><time datetime="${x.d}">${fr(x.d)}</time></td><td><a href="${x.l}" ${ext}>${esc(x.n)}</a>${x.nw?'<span class="new">Nouveau</span>':''}</td><td>${esc(x.s)}</td><td><span class="tag">${esc(x.t)}</span></td></tr>`,{k:'d',dir:-1});
 const LV=['','Moyenne','Bonne','Élevée'];
 sortable('fiab',x=>`<tr><td><a href="${x.l}" ${ext}>${esc(x.n)}</a></td><td><span class="tag">${esc(x.t)}</span></td><td><span class="lvl" aria-label="Fiabilité ${LV[x.f]}"><i aria-hidden="true">${[1,2,3].map(k=>`<b class="${k<=x.f?'on':''}"></b>`).join('')}</i>${LV[x.f]}</span></td><td>${esc(x.w)}</td></tr>`,{k:'f',dir:-1});
+sortable('fluxt',x=>`<tr><td><a href="${x.l}" ${ext}>${esc(x.n)}</a><small>${esc(x.l.replace('https://',''))}</small></td><td><span class="tag">${esc(x.t)}</span></td><td><span class="lvl" aria-label="Fiabilité ${LV[x.f]}"><i aria-hidden="true">${[1,2,3].map(k=>`<b class="${k<=x.f?'on':''}"></b>`).join('')}</i>${LV[x.f]}</span></td><td>${esc(x.w)}</td></tr>`,{k:'f',dir:-1},F);
 const types=['Toutes',...new Set(S.map(x=>x.t))];
 const sbar=document.getElementById('sbar');
 sbar.innerHTML=types.map(t=>`<button type="button" aria-pressed="${t==='Toutes'}">${esc(t)}</button>`).join('');
 sbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;src.st.filter=x=>t==='Toutes'||x.t===t;[...sbar.children].forEach(x=>x.setAttribute('aria-pressed',x===b));src.draw()});
-
-// Derniers articles (flux.json, mis à jour chaque lundi)
-const feed=document.getElementById('feed'),note=document.getElementById('feedNote');
-fetch('flux.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
-  const items=(j.items||[]).slice().sort((a,b)=>new Date(b.d)-new Date(a.d));
-  if(!items.length)throw 0;
-  document.getElementById('feedTitle').textContent='Derniers articles de mes flux';
-  feed.innerHTML=items.slice(0,10).map(i=>{const d=new Date(i.d);return `<li><a href="${esc(i.l)}" ${ext}>${esc(i.t)}</a><small>${esc(i.s)}${isNaN(d)?'':', '+d.toLocaleDateString('fr-FR')}</small></li>`}).join('');
-  const m=new Date(j.maj+'T12:00:00');
-  note.textContent='Mis à jour le '+(isNaN(m)?j.maj:m.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}))+'. Prochaine mise à jour lundi.';
-}).catch(()=>{
-  feed.innerHTML=S.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<li><a href="${x.l}" ${ext}>${esc(x.s)}</a><small>${esc(x.n)}, ${fr(x.d)}</small></li>`).join('');
-  note.textContent='Les flux ne sont pas disponibles ici : voici mes articles de veille.';
-});
 
 // Mode présentation : une partie = une diapo, affichée seule en plein écran
 const root=document.documentElement;
