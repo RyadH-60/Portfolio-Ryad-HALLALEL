@@ -86,8 +86,7 @@ body>header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 /* ============ STRUCTURE ============ */
 main{max-width:1240px;margin:auto;padding:36px 24px 90px}
 .panel{display:none}
-.panel.active{display:block;animation:enter .3s ease}
-@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+.panel.active{display:block}
 .head{max-width:760px;margin-bottom:30px}
 .head h2{font:800 clamp(2rem,4.2vw,2.75rem)/1.08 var(--display);letter-spacing:-.03em}
 .head p{color:var(--muted);font-size:1.06rem;margin-top:8px}
@@ -421,7 +420,7 @@ h1{font:800 clamp(2.9rem,7.2vw,5rem)/.98 var(--display);letter-spacing:-.04em;ma
 
 /* ============ PIED DE PAGE, OUTILS FLOTTANTS ============ */
 footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--muted);font-size:.88rem}
-.foot{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.foot{max-width:1192px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .totop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .toasts{position:fixed;left:50%;bottom:22px;z-index:120;display:grid;gap:8px;transform:translateX(-50%)}
@@ -447,10 +446,71 @@ footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--muted);fon
 .boot .ok{color:var(--green)}
 .boot small{position:absolute;left:0;right:0;bottom:24px;text-align:center;font:500 .8rem var(--mono);color:var(--dim)}
 
+/* ============ FINITIONS ============ */
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico{color:var(--accent)}
+.pal li .i{width:18px;height:18px;color:var(--muted)}
+.pal li.sel .i{color:var(--accent)}
+.btn .i{width:18px;height:18px}
+.head p,.intro,.cta p,.chap p,.vcard>p{text-wrap:pretty}
+h1,.head h2,.reader-head h2{text-wrap:balance}
+#projects{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(280px,30%)),1fr))}
+.ticket.soon{border-style:dashed}
+:root[data-theme="light"] :is(.mail-form input,.mail-form textarea,.ip-form input){background:#fff}
+.soon-tag{font:500 .82rem var(--mono);color:var(--muted)}
+/* Le fond s'efface derrière le texte (sauf en mode matrice) */
+body:not(.matrix) #bg{-webkit-mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.22) 20%,rgba(0,0,0,.22) 80%,#000);mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.22) 20%,rgba(0,0,0,.22) 80%,#000)}
+
+/* ============ ANIMATIONS ============ */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes draw{from{transform:scaleY(0)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes zoom{from{opacity:0;transform:scale(.3)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+/* Apparition des blocs au défilement (classes posées par le script) */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rise .6s var(--ease) var(--d,0ms) backwards}
+/* Accueil */
+body.ready #accueil.active .hero>div:first-child>*{animation:rise .7s var(--ease) backwards}
+body.ready #accueil.active .hero>div:first-child>:nth-child(2){animation-delay:.07s}
+body.ready #accueil.active .hero>div:first-child>:nth-child(3){animation-delay:.14s}
+body.ready #accueil.active .hero>div:first-child>:nth-child(4){animation-delay:.24s}
+body.ready #accueil.active .hero>div:first-child>:nth-child(5){animation-delay:.32s}
+body.ready #accueil.active .hero>div:first-child>:nth-child(6){animation-delay:.4s}
+body.ready #accueil.active .avatar{animation:zoom .8s var(--ease) .15s backwards}
+body.ready #accueil.active .chip{animation:zoom .5s var(--ease) calc(.55s + var(--i)*.1s) backwards;transform-origin:0 0}
+.node::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dashed var(--line2);animation:turn 60s linear infinite}
+/* Onglet actif : le fond glisse d'un port à l'autre */
+@media(min-width:1101px){
+.ports{position:relative}
+.ports::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:var(--pw,0);transform:translateX(var(--px,0));border-radius:8px;background:var(--panel);transition:transform .45s var(--ease),width .45s var(--ease)}
+.port-btn{position:relative}
+.port-btn.active{background:none}
+}
+/* Parcours : la branche se dessine, les commits arrivent un par un */
+.panel.active .gitlog::before{transform-origin:top;animation:draw 1.2s var(--ease) backwards}
+.commit.in::before{animation:zoom .45s var(--ease) var(--d,0ms) backwards}
+/* Synthèse : les validations se cochent colonne par colonne */
+.panel.active .dot{animation:zoom .4s var(--ease) calc(.25s + var(--c)*.07s) backwards}
+.panel.active .cov .bar span{transform-origin:left;animation:grow .9s var(--ease) .5s backwards}
+/* Lecteur de chapitre et de veille */
+.reader-head>*{animation:rise .5s var(--ease) backwards}
+.reader-head>:nth-child(2){animation-delay:.05s}
+.reader-head>:nth-child(n+3){animation-delay:.1s}
+/* Halo qui suit la souris sur les cartes */
+@media(hover:hover){
+.chap:hover,.vcard:hover,.ex:hover,.stat:hover,.bloc:hover,.ci:hover{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 13%,transparent),transparent)}
+.ex .i{transition:transform .3s var(--ease)}
+.ex:hover .i{transform:scale(1.15)}
+}
+/* Changement de thème : cercle qui s'ouvre depuis le bouton */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
 /* ============ TABLETTE ET MOBILE ============ */
 @media(max-width:960px){
 .hero{grid-template-columns:minmax(0,1fr);gap:28px}
-.node{order:-1;max-width:280px}
+.node{max-width:280px}
 .home-grid,.about,.contact,.ipcalc,.blocs,.reader{grid-template-columns:minmax(0,1fr)}
 .toc{position:static;max-height:none;padding:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .toc a{margin-left:0;border-left:0}
@@ -469,6 +529,10 @@ main{padding:26px 16px 80px}
 .ex .go{display:none}
 .chip{padding:4px 8px;font-size:.7rem}
 .term-body{height:260px}
+.ci{gap:10px;padding:12px}
+.ci a,.ci .v{font-size:.92rem}
+.matrix th:first-child,.matrix td:first-child{position:sticky;left:0;z-index:1;width:150px;min-width:150px;background:var(--panel);border-right:1px solid var(--line)}
+.matrix th:first-child,.matrix tfoot td:first-child{background:var(--panel2)}
 .hop{grid-template-columns:28px minmax(0,1fr)}
 .hop .st{grid-column:2;justify-self:start}
 }
@@ -490,8 +554,8 @@ main{padding:26px 16px 80px}
 <nav id="nav" aria-label="Navigation principale"><ul class="ports" id="tabs"></ul></nav>
 <div class="tools">
 <button class="icon-btn kbtn" id="cmdk" type="button" aria-label="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
-<button class="icon-btn" id="theme" type="button" title="Changer de thème">🌙</button>
-<button class="icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+<button class="icon-btn" id="theme" type="button" title="Changer de thème"></button>
+<button class="icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </div>
 </header>
@@ -527,11 +591,11 @@ main{padding:26px 16px 80px}
 <div class="term-body" id="term-body" aria-live="polite"></div>
 <form id="term-form" autocomplete="off">
 <span class="ps">$</span>
-<input id="term-in" spellcheck="false" autocapitalize="off" aria-label="Commande du terminal" placeholder="tape help puis Entrée">
+<input id="term-in" spellcheck="false" autocapitalize="off" aria-label="Commande du terminal" placeholder="tapez help puis Entrée">
 </form>
 <div class="term-chips" id="term-chips"></div>
 </div>
-<p class="hint">Essaie <b>neofetch</b>, <b>ipcalc 10.0.0.1/8</b> ou <b>matrix</b>. <kbd>Tab</kbd> complète les commandes, <kbd>Ctrl</kbd> <kbd>K</kbd> ouvre la recherche depuis n'importe quel onglet.</p>
+<p class="hint">Essayez <b>neofetch</b>, <b>ipcalc 10.0.0.1/8</b> ou <b>matrix</b>. <kbd>Tab</kbd> complète les commandes, <kbd>Ctrl</kbd> <kbd>K</kbd> ouvre la recherche depuis n'importe quel onglet.</p>
 </div>
 <div>
 <h3 class="sec-h" style="margin-top:0">À explorer</h3>
@@ -571,7 +635,7 @@ main{padding:26px 16px 80px}
 <h3 class="sec-h">Mise en pratique : calculatrice IPv4</h3>
 <div class="box ipcalc">
 <div>
-<p class="muted">Tape une adresse IP et un masque : le réseau, le broadcast et la plage d'hôtes se calculent tout de suite. Tu peux aussi écrire directement 172.16.5.4/20.</p>
+<p class="muted">Tapez une adresse IP et un masque : le réseau, le broadcast et la plage d'hôtes se calculent tout de suite. Vous pouvez aussi écrire directement 172.16.5.4/20.</p>
 <form class="ip-form" id="ip-form" autocomplete="off">
 <label>Adresse IP<input id="ip-addr" value="192.168.1.10" inputmode="decimal" spellcheck="false"></label>
 <span class="sl">/</span>
@@ -586,7 +650,7 @@ main{padding:26px 16px 80px}
 
 <!-- PROJETS -->
 <section class="panel" id="projets">
-<div class="head" id="projets-head"><h2>Projets &amp; réalisations</h2><p id="projets-sub">Mes chapitres de cours. Clique sur un chapitre pour l'ouvrir.</p></div>
+<div class="head" id="projets-head"><h2>Projets &amp; réalisations</h2><p id="projets-sub">Mes chapitres de cours. Cliquez sur un chapitre pour l'ouvrir.</p></div>
 <div id="projects-list">
 <div class="toolbar">
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="p-search" type="search" placeholder="Rechercher un chapitre (ex. ARP, IPv4…)" aria-label="Rechercher un chapitre"></label>
@@ -607,14 +671,14 @@ main{padding:26px 16px 80px}
 
 <!-- VEILLE -->
 <section class="panel" id="veille">
-<div class="head" id="veille-head"><h2>Veille technologique</h2><p>Choisis une veille pour afficher son contenu.</p></div>
+<div class="head" id="veille-head"><h2>Veille technologique</h2><p>Choisissez une veille pour afficher son contenu.</p></div>
 <div class="grid" id="veille-list"></div>
 <div id="veille-content" hidden></div>
 </section>
 
 <!-- SYNTHESE -->
 <section class="panel" id="synthese">
-<div class="head"><h2>Tableau de synthèse</h2><p>Les compétences validées par chaque réalisation. Survole une colonne pour la mettre en avant.</p></div>
+<div class="head"><h2>Tableau de synthèse</h2><p>Les compétences validées par chaque réalisation. Survolez une colonne pour la mettre en avant.</p></div>
 <div class="sy-sum" id="sy-sum"></div>
 <div class="tw"><table class="matrix" id="synth-table"></table></div>
 </section>
@@ -634,10 +698,10 @@ main{padding:26px 16px 80px}
 <div class="mail-head" id="mail-head"></div>
 <form id="form" class="mail-form">
 <div class="frow">
-<label>Ton nom<input id="f-name" autocomplete="name" required></label>
-<label>Ton e-mail<input id="f-mail" type="email" autocomplete="email" required></label>
+<label>Votre nom<input id="f-name" autocomplete="name" required></label>
+<label>Votre e-mail<input id="f-mail" type="email" autocomplete="email" required></label>
 </div>
-<label>Ton message<textarea id="f-msg" required></textarea></label>
+<label>Votre message<textarea id="f-msg" required></textarea></label>
 <p class="mcount" id="f-count">0 caractère</p>
 <input class="hp" id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div><button class="btn primary" id="f-btn" type="submit">Envoyer par e-mail</button></div>
@@ -662,7 +726,7 @@ main{padding:26px 16px 80px}
 </div>
 </div>
 
-<div class="boot" id="boot" hidden><pre id="boot-log"></pre><small>Clique ou appuie sur une touche pour passer</small></div>
+<div class="boot" id="boot" hidden><pre id="boot-log"></pre><small>Cliquez ou appuyez sur une touche pour passer</small></div>
 
 <script>
 /* =====================================================
@@ -914,6 +978,24 @@ const TABS = [
 const CABLES = ["blue","orange","green","brown","violet","yellow","grey"];
 const cable = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CABLES[h % CABLES.length]; };
 const tag = t => `<span class="tag" style="--cable:var(--c-${cable(t)})">${esc(t)}</span>`;
+const ICONS = {
+  folder: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.500A1.5 1.5 0 0 1 21 9v8.500a1.5 1.5 0 0 1-1.500 1.500h-15A1.5 1.5 0 0 1 3 17.500z"/>',
+  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  signal: '<path d="M5 19a14 14 0 0 1 14-14"/><circle cx="17" cy="17" r="2"/><path d="M10 19a9 9 0 0 1 9-9"/>',
+  chip: '<rect x="7" y="7" width="10" height="10" rx="1.500"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  cap: '<path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500V16c1.500 1.500 3.500 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500M21.500 9.500V15"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/>',
+  phone: '<path d="M6 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 6 6l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4 5.700a2 2 0 0 1 2-2.200z"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  pin: '<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/>',
+  moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>',
+  down: '<path d="M12 4v11M7.500 11l4.500 4.500L16.500 11M5 20h14"/>',
+  term: '<path d="m5 7 5 5-5 5M12 18h7"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>'
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 const tags = a => a && a.length ? `<div class="tags">${a.map(tag).join("")}</div>` : "";
 const nbTech = D.competences.reduce((n, c) => n + (c.items || []).length, 0);
 const initials = String(D.nom || "?").split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
@@ -934,6 +1016,43 @@ function go(target) {
   if (location.hash !== h) history.pushState(null, "", h);
   route();
 }
+/* ---------- Animations : apparition au défilement, onglet qui glisse, halo ---------- */
+const RV = ".stats,.ticker,.home-grid>div,.box,.editor,.bloc,.chap,.vcard,.commit,.hop,.ticket,.file,.ci,.mail,.sy-sum>div,.tw,.sec-h,.toolbar,.kpi,.log-row,.checks,.score";
+const rvSeen = "IntersectionObserver" in window && !REDUCED ? new IntersectionObserver(es => {
+  let n = 0;
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, step = el.matches(".hop") ? 200 : el.matches(".commit") ? 170 : 65;
+    rvSeen.unobserve(el);
+    el.style.setProperty("--d", Math.min(n++ * step, 900) + "ms");
+    el.classList.add("in");
+  });
+}, { rootMargin: "0px 0px -40px" }) : null;
+function reveal(root) {
+  if (!rvSeen || !root) return;
+  root.querySelectorAll(RV).forEach(el => {
+    if (el.closest(".doc") || el.parentElement.closest(".rv:not(.box)")) return;
+    el.classList.remove("in"); el.classList.add("rv"); rvSeen.observe(el);
+  });
+}
+// Animation finie : on retire les classes pour ne pas gêner les effets de survol
+document.addEventListener("animationend", e => { if (e.animationName === "rise" && e.target.classList.contains("rv")) e.target.classList.remove("rv", "in"); });
+function slidePill() {
+  const b = document.querySelector(".port-btn.active"), u = $("tabs");
+  if (b && b.offsetParent) { u.style.setProperty("--px", b.offsetLeft + (b.offsetParent === u ? 0 : b.offsetParent.offsetLeft) + "px"); u.style.setProperty("--pw", b.offsetWidth + "px"); }
+}
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest && e.target.closest(".chap,.vcard,.ex,.stat,.bloc,.ci");
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+}, { passive: true });
+// Espace insécable avant ? ! : ; pour éviter un signe seul en début de ligne
+function nbsp(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode; if (/ [?!:;»]/.test(n.data) && !n.parentElement.closest(".term,.editor")) n.data = n.data.replace(/ ([?!:;»])/g, "\u00a0$1"); }
+}
+
 function route() {
   const { tab, sub } = parseHash(location.hash);
   const changed = tab !== current;
@@ -952,6 +1071,9 @@ function route() {
   else if (closeProjet() && !changed && tab === "projets") scroll = listScroll;
   if (tab === "veille" && sub) { if (openVeille(sub)) scroll = 0; }
   else if (closeVeille() && !changed && tab === "veille") scroll = 0;
+  slidePill();
+  if (changed) reveal($(tab));
+  else if (tab === "veille" && sub) reveal($("veille-content"));
   if (changed) {
     if (tab === "accueil") runCounters();
     if (tab === "competences") lightMeters();
@@ -1014,8 +1136,8 @@ function renderHome() {
   const av = $("avatar");
   av.textContent = initials;
   if (D.photo) { const img = new Image(); img.alt = "Photo de " + D.nom; img.onload = () => { av.textContent = ""; av.appendChild(img); }; img.src = D.photo; }
-  const CHIPS = [["</>", 14, 13], ["🔒 sudo", 86, 21], ["🐧 Linux", 12, 83], ["{ code }", 86, 87]];
-  $("chips").innerHTML = CHIPS.map(([t, x, y]) => `<span class="chip" style="left:${x}%;top:${y}%">${esc(t)}</span>`).join("");
+  const CHIPS = [["</>", 14, 13], ["sudo", 86, 21], ["Linux", 12, 83], ["{ code }", 86, 87]];
+  $("chips").innerHTML = CHIPS.map(([t, x, y], i) => `<span class="chip" style="--i:${i};left:${x}%;top:${y}%">${esc(t)}</span>`).join("");
   $("links").innerHTML = CHIPS.map(([, x, y], i) => `<line x1="50" y1="50" x2="${x}" y2="${y}"/>` + (REDUCED ? "" :
     `<circle r="1.3" visibility="hidden"><set attributeName="visibility" to="visible" begin="${i * 1.1}s"/><animateMotion dur="${3.6 + i * .5}s" begin="${i * 1.1}s" repeatCount="indefinite" keyPoints="${i % 2 ? "1;0;0" : "0;1;1"}" keyTimes="0;0.4;1" calcMode="linear" path="M50 50L${x} ${y}"/></circle>`)).join("");
   const stats = [
@@ -1028,11 +1150,11 @@ function renderHome() {
   const techs = [...D.competences.flatMap(c => (c.items || []).map(i => i.nom)), ...D.interets];
   const items = techs.map(t => `<span style="--cable:var(--c-${cable(t)})">${esc(t)}</span>`).join("");
   $("marquee").innerHTML = items + items;
-  const n = D.projets.length, ex = [["💻", "Projets", `${n} chapitres de cours à lire ou à télécharger`, "projets"]];
-  if (n) ex.push(["🆕", "Dernier chapitre ajouté", D.projets[n - 1].titre, "projets/" + n]);
-  if (D.veilles.length) ex.push(["📡", "Veille technologique", D.veilles[0].titre, "veille/" + D.veilles[0].id]);
-  ex.push(["🛠️", "Compétences", `${D.blocs.length} blocs, ${nbTech} technologies et une calculatrice IPv4`, "competences"]);
-  ex.push(["🎓", "Parcours", `${D.parcours.length} étapes de formation`, "parcours"]);
+  const n = D.projets.length, ex = [[icon("folder"), "Projets", `${n} chapitres de cours à lire ou à télécharger`, "projets"]];
+  if (n) ex.push([icon("file"), "Dernier chapitre ajouté", D.projets[n - 1].titre, "projets/" + n]);
+  if (D.veilles.length) ex.push([icon("signal"), "Veille technologique", D.veilles[0].titre, "veille/" + D.veilles[0].id]);
+  ex.push([icon("chip"), "Compétences", `${D.blocs.length} blocs, ${nbTech} technologies et une calculatrice IPv4`, "competences"]);
+  ex.push([icon("cap"), "Parcours", `${D.parcours.length} étapes de formation`, "parcours"]);
   $("quick").innerHTML = ex.map(([ic, t, s, hr]) => `<a class="ex" href="#${esc(hr)}"><span class="ico" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="go">#${esc(hr)}</span></a>`).join("");
 }
 
@@ -1054,6 +1176,8 @@ let typingStarted = false;
 function startTyping() {
   if (typingStarted) return;
   typingStarted = true;
+  document.body.classList.add("ready");
+  demoTerm();
   const el = $("typed"), words = D.accroches || [];
   if (!words.length) return;
   if (REDUCED) { el.textContent = words[0]; return; }
@@ -1067,6 +1191,19 @@ function startTyping() {
     else c += del ? -1 : 1;
     setTimeout(step, delay);
   })();
+}
+
+// Au premier affichage, le terminal tape « neofetch » tout seul (sauf si le visiteur écrit déjà)
+function demoTerm() {
+  const cmd = innerWidth < 640 ? "skills" : "neofetch";
+  if (REDUCED) { run(cmd); return; }
+  let i = 0;
+  const free = () => document.activeElement !== tIn && !history_.length && tIn.value === cmd.slice(0, i);
+  setTimeout(function step() {
+    if (!free()) { if (document.activeElement !== tIn && !history_.length) tIn.value = ""; return; }
+    if (i < cmd.length) { tIn.value = cmd.slice(0, ++i); setTimeout(step, 85); }
+    else setTimeout(() => { if (free()) { tIn.value = ""; run(cmd); } }, 350);
+  }, 1300);
 }
 
 // Avatar qui suit la souris (effet 3D)
@@ -1186,7 +1323,7 @@ function renderProjects() {
   $("projects").innerHTML = list.length ? list.map(({ p, k }) => {
     const c = chapInfo(p, k), ext = p.fichier ? extOf(p.fichier).toUpperCase() : "";
     return `<a class="chap" href="#projets/${k + 1}"><span class="chap-top"><span class="chap-no">Chapitre ${esc(c.num)}</span>${ext ? `<span class="ft">${esc(ext)}</span>` : ""}</span><h3>${esc(c.name)}</h3><p>${esc(p.desc)}</p>${tags(p.tags)}</a>`;
-  }).join("") : `<div class="box empty-state"><p>Aucun chapitre ne correspond à ta recherche.</p><div class="btns" style="justify-content:center"><button type="button" class="btn ghost" id="p-reset">Effacer la recherche</button></div></div>`;
+  }).join("") : `<div class="box empty-state"><p>Aucun chapitre ne correspond à votre recherche.</p><div class="btns" style="justify-content:center"><button type="button" class="btn ghost" id="p-reset">Effacer la recherche</button></div></div>`;
 }
 $("p-search").addEventListener("input", e => { pQuery = e.target.value; renderProjects(); });
 $("p-filters").addEventListener("click", e => { const b = e.target.closest(".fbtn"); if (b) { pFilter = b.dataset.tag; renderProjects(); } });
@@ -1227,7 +1364,7 @@ function openProjet(idx) {
 <h2>${esc(c.name)}</h2>
 <p>${esc(P.desc)}</p>
 ${tags(P.tags)}
-<div class="btns">${url ? `<a class="btn primary" href="${url}" download>📄 Télécharger le fichier ${isPdf ? "PDF" : "Word"}</a>` : ""}${P.lien ? `<a class="btn ghost" href="${esc(P.lien)}" target="_blank" rel="noopener">${esc(P.lienTexte || "Voir le projet")}</a>` : ""}</div>
+<div class="btns">${url ? `<a class="btn primary" href="${url}" download>${icon("down")}Télécharger le fichier ${isPdf ? "PDF" : "Word"}</a>` : ""}${P.lien ? `<a class="btn ghost" href="${esc(P.lien)}" target="_blank" rel="noopener">${esc(P.lienTexte || "Voir le projet")}</a>` : ""}</div>
 </div>
 <div class="reader no-toc" id="reader"><nav class="toc" id="toc" aria-label="Sommaire du chapitre" hidden></nav><article class="box doc" id="doc-view"><p class="loader">Chargement du document…</p></article></div>
 <nav class="pager" aria-label="Chapitres voisins">${prev ? `<a class="pg" href="#projets/${idx}"><small>Chapitre précédent</small><b>${esc(chapInfo(prev, idx - 1).name)}</b></a>` : "<span></span>"}${next ? `<a class="pg next" href="#projets/${idx + 2}"><small>Chapitre suivant</small><b>${esc(chapInfo(next, idx + 1).name)}</b></a>` : "<span></span>"}</nav>`;
@@ -1285,7 +1422,7 @@ function closeProjet() {
 
 /* ---------- Stages ---------- */
 function renderStages() {
-  $("internships").innerHTML = D.stages.length ? D.stages.map(s => `<article class="ticket"><div class="when">${esc(s.date)}</div><div class="what"><h3>${esc(s.titre)}</h3><p class="co">${esc(s.entreprise)}</p><p class="muted">${esc(s.desc)}</p>${tags(s.tags)}</div></article>`).join("") : empty("Aucun stage pour l'instant.");
+  $("internships").innerHTML = D.stages.length ? D.stages.map(s => /AAAA|^Nom de l.entreprise$/.test(`${s.date}`) || /^Nom de l.entreprise$/.test(s.entreprise) ? `<article class="ticket soon"><div class="when">À venir</div><div class="what"><h3>${esc(s.titre)}</h3><p class="co">Recherche de stage en cours</p><p class="muted">Les missions réalisées et les outils utilisés seront ajoutés ici.</p></div></article>` : `<article class="ticket"><div class="when">${esc(s.date)}</div><div class="what"><h3>${esc(s.titre)}</h3><p class="co">${esc(s.entreprise)}</p><p class="muted">${esc(s.desc)}</p>${tags(s.tags)}</div></article>`).join("") : empty("Aucun stage pour l'instant.");
 }
 
 /* ---------- Veille ---------- */
@@ -1342,7 +1479,7 @@ function updateScore() {
   const n = boxes.filter(b => b.checked).length, t = boxes.length;
   $("score-fill").style.width = n / t * 100 + "%";
   $("score-txt").textContent = n === 0 ? `Aucune mesure cochée sur ${t}.`
-    : n === t ? `Les ${t} mesures sont en place. Pense à les tester régulièrement.`
+    : n === t ? `Les ${t} mesures sont en place. Pensez à les tester régulièrement.`
     : `${n} mesure${n > 1 ? "s" : ""} sur ${t} en place. Il reste ${t - n} porte${t - n > 1 ? "s" : ""} d'entrée à fermer.`;
 }
 document.addEventListener("change", e => { if (e.target.closest("#checks")) updateScore(); });
@@ -1355,7 +1492,7 @@ function renderSynth() {
   $("sy-sum").innerHTML = `<div><b>${covered}/${S.lignes.length}</b>compétences couvertes</div><div><b>${nc}</b>réalisations</div><div><b>${total}</b>validations au total</div>`;
   $("synth-table").innerHTML = `<thead><tr><th>Compétence</th>${S.colonnes.map((c, j) => `<th class="c" data-col="${j}">${esc(c)}</th>`).join("")}<th>Couverture</th></tr></thead><tbody>${S.lignes.map(l => {
     const n = l.valide.filter(Boolean).length;
-    return `<tr><td>${esc(l.comp)}</td>${S.colonnes.map((_, j) => `<td class="c" data-col="${j}">${l.valide[j] ? `<span class="dot" title="Validée">✔</span>` : `<span class="nodot">–</span>`}</td>`).join("")}<td><div class="cov"><div class="bar"><span style="width:${nc ? n / nc * 100 : 0}%"></span></div><em>${n}/${nc}</em></div></td></tr>`;
+    return `<tr><td>${esc(l.comp)}</td>${S.colonnes.map((_, j) => `<td class="c" data-col="${j}" style="--c:${j}">${l.valide[j] ? `<span class="dot" title="Validée">✔</span>` : `<span class="nodot">–</span>`}</td>`).join("")}<td><div class="cov"><div class="bar"><span style="width:${nc ? n / nc * 100 : 0}%"></span></div><em>${n}/${nc}</em></div></td></tr>`;
   }).join("")}</tbody><tfoot><tr><td>Total</td>${S.colonnes.map((_, j) => `<td class="c" data-col="${j}">${S.lignes.filter(l => l.valide[j]).length}</td>`).join("")}<td></td></tr></tfoot>`;
 }
 $("synth-table").addEventListener("mouseover", e => {
@@ -1370,7 +1507,7 @@ const FT = { pdf: ["PDF", "red"], docx: ["DOCX", "blue"], doc: ["DOC", "blue"], 
 function renderDocs() {
   $("docs").innerHTML = D.documents.map(d => {
     const e = d.lien ? extOf(d.lien) : (/pdf/i.test(d.desc) ? "pdf" : /word|docx/i.test(d.desc) ? "docx" : ""), [lab, col] = FT[e] || [e ? e.toUpperCase() : "?", "grey"], u = d.lien ? encodeURI(d.lien) : "";
-    return `<article class="file${d.lien ? "" : " missing"}" style="--fc:var(--c-${col})"><span class="fi" aria-hidden="true">${esc(lab)}</span><div><h3>${esc(d.titre)}</h3><p>${esc(d.desc)}${u ? `<span class="fsize" data-src="${esc(u)}"></span>` : ""}</p></div><div class="fact">${u ? `${e === "pdf" ? `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}<a class="btn primary sm" href="${esc(u)}" download>Télécharger</a>` : `<span class="empty">Fichier à ajouter</span>`}</div></article>`;
+    return `<article class="file${d.lien ? "" : " missing"}" style="--fc:var(--c-${col})"><span class="fi" aria-hidden="true">${esc(lab)}</span><div><h3>${esc(d.titre)}</h3><p>${esc(d.desc)}${u ? `<span class="fsize" data-src="${esc(u)}"></span>` : ""}</p></div><div class="fact">${u ? `${e === "pdf" ? `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}<a class="btn primary sm" href="${esc(u)}" download>Télécharger</a>` : `<span class="soon-tag">À venir</span>`}</div></article>`;
   }).join("") || empty("Aucun document pour l'instant.");
 }
 const fmtSize = n => n < 1024 ? n + " o" : n < 1048576 ? Math.round(n / 1024) + " Ko" : (n / 1048576).toFixed(1).replace(".", ",") + " Mo";
@@ -1386,13 +1523,13 @@ function loadSizes() {
 /* ---------- Contact ---------- */
 function renderContact() {
   const C = D.contact, rows = [];
-  if (C.email) rows.push(["✉️", "E-mail", `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`, C.email, "E-mail copié"]);
-  if (C.telephone) rows.push(["📞", "Téléphone", `<a href="tel:${esc(String(C.telephone).replace(/\s/g, ""))}">${esc(C.telephone)}</a>`, C.telephone, "Numéro copié"]);
-  if (C.linkedin) rows.push(["💼", "LinkedIn", `<a href="${esc(C.linkedin)}" target="_blank" rel="noopener">Voir mon profil</a>`, C.linkedin, "Lien LinkedIn copié"]);
-  if (C.github) rows.push(["💻", "GitHub", `<a href="${esc(C.github)}" target="_blank" rel="noopener">Voir mon GitHub</a>`, C.github, "Lien GitHub copié"]);
-  if (C.ville) rows.push(["📍", "Ville", `<span class="v">${esc(C.ville)}</span>`, "", ""]);
+  if (C.email) rows.push([icon("mail"), "E-mail", `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`, C.email, "E-mail copié"]);
+  if (C.telephone) rows.push([icon("phone"), "Téléphone", `<a href="tel:${esc(String(C.telephone).replace(/\s/g, ""))}">${esc(String(C.telephone).replace(/\s/g, "").replace(/(\d{2})(?=\d)/g, "$1 "))}</a>`, C.telephone, "Numéro copié"]);
+  if (C.linkedin) rows.push([icon("link"), "LinkedIn", `<a href="${esc(C.linkedin)}" target="_blank" rel="noopener">Voir mon profil</a>`, C.linkedin, "Lien LinkedIn copié"]);
+  if (C.github) rows.push([icon("code"), "GitHub", `<a href="${esc(C.github)}" target="_blank" rel="noopener">Voir mon GitHub</a>`, C.github, "Lien GitHub copié"]);
+  if (C.ville) rows.push([icon("pin"), "Ville", `<span class="v">${esc(C.ville)}</span>`, "", ""]);
   $("contact-list").innerHTML = rows.map(([ic, k, v, cp, msg]) => `<div class="ci"><span class="ico" aria-hidden="true">${ic}</span><div><span class="k">${k}</span>${v}</div>${cp ? `<button type="button" class="copy" data-copy="${esc(cp)}" data-msg="${esc(msg)}">Copier</button>` : ""}</div>`).join("");
-  $("mail-head").innerHTML = `<span>À : <b>${esc(C.email || "")}</b></span><span>Objet : <b>Message depuis ton portfolio</b></span>`;
+  $("mail-head").innerHTML = `<span>À : <b>${esc(C.email || "")}</b></span><span>Objet : <b>Message depuis le portfolio</b></span>`;
 }
 async function copyText(t, msg) {
   try { await navigator.clipboard.writeText(t); }
@@ -1441,12 +1578,12 @@ $("form").addEventListener("submit", async e => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.success !== true) throw new Error(j.message || "Erreur d'envoi");
     st.className = "form-status ok";
-    st.textContent = "✅ Message envoyé, merci ! Je te réponds vite.";
+    st.textContent = "Message envoyé, merci ! Je vous réponds vite.";
     $("form").reset();
     $("f-count").textContent = "0 caractère";
   } catch (err) {
     st.className = "form-status ko";
-    st.textContent = "❌ Envoi impossible pour le moment. Ouverture de ton application mail…";
+    st.textContent = "Envoi impossible pour le moment. Ouverture de votre application mail…";
     const sub = encodeURIComponent("Message depuis ton portfolio");
     const body = encodeURIComponent(msg + "\n\n" + name + " (" + mail + ")");
     setTimeout(() => { location.href = `mailto:${D.contact.email}?subject=${sub}&body=${body}`; }, 900);
@@ -1458,12 +1595,20 @@ $("form").addEventListener("submit", async e => {
 /* ---------- Thème, menu, défilement ---------- */
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
-  $("theme").textContent = t === "light" ? "☀️" : "🌙";
+  $("theme").innerHTML = icon(t === "light" ? "sun" : "moon");
   $("theme").setAttribute("aria-label", t === "light" ? "Passer au thème sombre" : "Passer au thème clair");
   try { localStorage.setItem("theme", t); } catch (e) {}
   readColors();
 }
-const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  if (REDUCED || !document.startViewTransition) { setTheme(next); return; }
+  const b = $("theme").getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => setTheme(next)).ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+    { duration: 550, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+}
 $("theme").onclick = toggleTheme;
 $("burger").onclick = () => $("burger").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
 $("skip").onclick = () => $("main").focus();
@@ -1548,8 +1693,9 @@ function drawMatrix() {
   cx.globalAlpha = 1;
 }
 function loop() { if (mode === "net") drawNet(); else drawMatrix(); if (!REDUCED) requestAnimationFrame(loop); }
-function setMode(m) { mode = m; cx.clearRect(0, 0, W, H); if (REDUCED) loop(); }
-addEventListener("resize", () => { resize(); setHH(); });
+function setMode(m) { mode = m; document.body.classList.toggle("matrix", m === "matrix"); cx.clearRect(0, 0, W, H); if (REDUCED) loop(); }
+addEventListener("resize", () => { resize(); setHH(); slidePill(); });
+if (document.fonts) document.fonts.ready.then(() => { setHH(); slidePill(); });
 addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 addEventListener("mouseleave", () => { mouse.x = mouse.y = -999; });
 addEventListener("touchmove", e => { const t = e.touches[0]; mouse.x = t.clientX; mouse.y = t.clientY; }, { passive: true });
@@ -1581,10 +1727,10 @@ const CMDS = {
     (c.items || []).forEach(s => { const n = Math.round(s.niveau / 10); out(`  ${s.nom.padEnd(16)} ${"█".repeat(n)}${"░".repeat(10 - n)} ${s.niveau}%`); });
   }),
   interets: () => out(D.interets.join(", ")),
-  chapitres: () => { D.projets.forEach((p, i) => out(`  ${String(i + 1).padStart(2)}  ${p.titre}`)); out("Tape open <numéro> pour en ouvrir un.", "dim"); },
+  chapitres: () => { D.projets.forEach((p, i) => out(`  ${String(i + 1).padStart(2)}  ${p.titre}`)); out("Tapez open <numéro> pour en ouvrir un.", "dim"); },
   open: a => {
     const n = parseInt(a[0], 10);
-    if (!D.projets[n - 1]) return out("numéro inconnu. Tape chapitres pour voir la liste.", "err");
+    if (!D.projets[n - 1]) return out("numéro inconnu. Tapez chapitres pour voir la liste.", "err");
     out(`ouverture de « ${D.projets[n - 1].titre} »…`, "hl");
     setTimeout(() => go("projets/" + n), 300);
   },
@@ -1649,7 +1795,7 @@ function run(raw) {
   history_.push(line); hIdx = history_.length;
   const [cmd, ...args] = line.split(/\s+/);
   const f = CMDS[cmd.toLowerCase()];
-  if (f) f(args); else out(`commande introuvable : ${cmd}. Tape help pour la liste.`, "err");
+  if (f) f(args); else out(`commande introuvable : ${cmd}. Tapez help pour la liste.`, "err");
 }
 $("term-form").addEventListener("submit", e => { e.preventDefault(); run(tIn.value); tIn.value = ""; });
 tIn.addEventListener("keydown", e => {
@@ -1670,20 +1816,20 @@ $("term").addEventListener("click", e => { if (!e.target.closest("button,a") && 
 $("term-chips").innerHTML = ["help", "neofetch", "chapitres", "ipcalc 192.168.1.10/24", "skills", "matrix"].map(c => `<button type="button" data-c="${c}">${c}</button>`).join("");
 $("term-chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.dataset.c); });
 out("Bienvenue sur mon portfolio 👋", "hl");
-out("Tape help pour voir les commandes.");
+out("Tapez help pour voir les commandes.");
 
 /* ===================== RECHERCHE (Ctrl + K) ===================== */
 const PAL = { items: [], list: [], sel: 0, prev: null };
 function palItems() {
-  const it = TABS.map(([id, l]) => ({ g: "Page", t: l, s: "#" + id, ic: "📁", run: () => go(id) }));
-  D.projets.forEach((p, i) => it.push({ g: "Chapitre", t: p.titre, s: (p.tags || []).join(", "), ic: "📄", run: () => go("projets/" + (i + 1)) }));
-  D.veilles.forEach(v => it.push({ g: "Veille", t: v.titre, s: v.theme || "", ic: "📡", run: () => go("veille/" + v.id) }));
-  D.documents.filter(d => d.lien).forEach(d => it.push({ g: "Document", t: "Télécharger : " + d.titre, s: d.lien, ic: "⬇️", run: () => download(d.lien) }));
-  it.push({ g: "Action", t: "Changer de thème", s: "clair ou sombre", ic: "🌓", run: toggleTheme });
-  it.push({ g: "Action", t: "Mode matrice", s: "fond animé façon Matrix", ic: "🕶️", run: () => setMode(mode === "net" ? "matrix" : "net") });
-  if (D.contact.email) it.push({ g: "Action", t: "Copier mon e-mail", s: D.contact.email, ic: "✉️", run: () => copyText(D.contact.email, "E-mail copié") });
-  it.push({ g: "Outil", t: "Calculatrice IPv4", s: "dans Compétences", ic: "🧮", run: () => { go("competences"); setTimeout(() => { $("ip-addr").scrollIntoView({ block: "center" }); $("ip-addr").focus({ preventScroll: true }); }, 60); } });
-  it.push({ g: "Outil", t: "Terminal", s: "sur l'accueil", ic: "⌨️", run: () => { go("accueil"); setTimeout(() => { $("term").scrollIntoView({ block: "center" }); tIn.focus({ preventScroll: true }); }, 60); } });
+  const it = TABS.map(([id, l]) => ({ g: "Page", t: l, s: "#" + id, ic: icon("folder"), run: () => go(id) }));
+  D.projets.forEach((p, i) => it.push({ g: "Chapitre", t: p.titre, s: (p.tags || []).join(", "), ic: icon("file"), run: () => go("projets/" + (i + 1)) }));
+  D.veilles.forEach(v => it.push({ g: "Veille", t: v.titre, s: v.theme || "", ic: icon("signal"), run: () => go("veille/" + v.id) }));
+  D.documents.filter(d => d.lien).forEach(d => it.push({ g: "Document", t: "Télécharger : " + d.titre, s: d.lien, ic: icon("down"), run: () => download(d.lien) }));
+  it.push({ g: "Action", t: "Changer de thème", s: "clair ou sombre", ic: icon("moon"), run: toggleTheme });
+  it.push({ g: "Action", t: "Mode matrice", s: "fond animé façon Matrix", ic: icon("code"), run: () => setMode(mode === "net" ? "matrix" : "net") });
+  if (D.contact.email) it.push({ g: "Action", t: "Copier mon e-mail", s: D.contact.email, ic: icon("mail"), run: () => copyText(D.contact.email, "E-mail copié") });
+  it.push({ g: "Outil", t: "Calculatrice IPv4", s: "dans Compétences", ic: icon("calc"), run: () => { go("competences"); setTimeout(() => { $("ip-addr").scrollIntoView({ block: "center" }); $("ip-addr").focus({ preventScroll: true }); }, 60); } });
+  it.push({ g: "Outil", t: "Terminal", s: "sur l'accueil", ic: icon("term"), run: () => { go("accueil"); setTimeout(() => { $("term").scrollIntoView({ block: "center" }); tIn.focus({ preventScroll: true }); }, 60); } });
   return it;
 }
 function openPal() {
@@ -1776,6 +1922,7 @@ try { saved = localStorage.getItem("theme"); } catch (e) {}
 setTheme(saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
 [renderNav, renderHome, renderAbout, renderParcours, renderSkills, initIp, renderProjects, renderStages, renderVeilleList, renderSynth, renderDocs, renderContact, renderFooter]
   .forEach(f => { try { f(); } catch (e) { console.error("Erreur dans " + f.name, e); } });
+nbsp($("main"));
 PAL.items = palItems();
 setHH();
 resize();
